@@ -48,7 +48,13 @@
   .homeMain{min-height:calc(100vh - 56px - 52px);min-height:calc(100svh - 56px - env(safe-area-inset-top) - 52px);display:flex;flex-direction:column;justify-content:center;padding:20px 0}
   .page{padding-top:16px;padding-bottom:10px}
   .status{font-size:11px;color:var(--dim2);text-align:center;padding:14px 0 calc(22px + env(safe-area-inset-bottom));min-height:52px}
-  .status.busy::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:6px;animation:pulse 1s infinite ease-in-out;vertical-align:1px}
+  .status{display:flex;align-items:center;justify-content:center;gap:0}
+  .sref{width:40px;height:40px;margin:-14px -8px -14px -12px;border:0;background:none;color:var(--dim2);display:flex;align-items:center;justify-content:center;border-radius:50%;cursor:pointer;flex:none}
+  .sref svg{width:14px;height:14px}
+  @media (hover:hover){.sref:hover{color:var(--text)}}
+  .status.busy .sref svg{animation:sspin 1s linear infinite}
+  .status.busy .sref{pointer-events:none;color:var(--blue)}
+  @keyframes sspin{to{transform:rotate(360deg)}}
   @keyframes pulse{50%{opacity:.25}}
 
   .chips{display:flex;gap:8px;margin:0 0 22px}
@@ -397,7 +403,7 @@
 
 <div class="invalid hidden" id="invalid" data-t="shareBad"></div>
 
-<div class="status" id="status"></div>
+<div class="status" id="status"><button id="statusRefresh" class="sref hidden" data-aria="checkNow" aria-label="Check mail now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg></button><span id="statusText"></span></div>
 
 <div id="practice" class="hidden" role="dialog" aria-modal="true" aria-labelledby="prTitle"></div>
 
@@ -527,7 +533,7 @@
       step3: 'Choose selfTest at the top, press Run, then Allow. It asks to read Gmail (read-only) and this one Sheet, and to look up seats on Smooz. If Google says it has not verified the app, tap Advanced, then Go to Train Tracker: it is your own copy.',
       step4: 'Press Deploy, then New deployment, choose Web app, then Deploy. Open the link on your phone and add it to your home screen.',
       buyTitle: 'Buy a ticket', buySub: "Check today's seats first, or go straight to Smooz.", findTrain: 'Find a train', findTrainSub: 'Laviews left today and their seats',
-      goSmooz: 'Go to Smooz', goSmoozSub: 'Open the Smooz site to buy', findTitle: "Today's Laviews", pickFrom: 'From', pickTo: 'To', pickNote: 'this search only', refresh: '↻ Refresh', buyOnSmooz: 'Buy on Smooz',
+      goSmooz: 'Go to Smooz', goSmoozSub: 'Open the Smooz site to buy', findTitle: "Today's Laviews", pickFrom: 'From', pickTo: 'To', pickNote: 'this search only', refresh: '↻ Refresh', checkNow: 'Check mail now', buyOnSmooz: 'Buy on Smooz',
       stSeats: 'Seats', stFew: 'Few left', stFull: 'Full', inMin: 'in {n} min', updatedSmooz: 'Updated {t} · from Smooz', findLoading: 'Checking Smooz…',
       noTrains: 'No more Laviews today.', noRoute: 'This route is not on Smooz seat search.', findErr: "Couldn't load trains. Smooz may be busy.", continueSmooz: 'Continue on Smooz', yourTrain: 'Your train', swapDir: 'Swap direction',
       share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', shareCar: 'Car {c} · seats {s}',
@@ -562,7 +568,7 @@
       step3: '上部で selfTest を選び「実行」→「許可」。Gmail（読み取りのみ）、このシート、Smoozの空席照会へのアクセスを求められます。「このアプリは Google で確認されていません」と出たら「詳細」→「Train Tracker に移動」を選んでください（あなた自身のコピーです）。',
       step4: '「デプロイ」→「新しいデプロイ」→「ウェブアプリ」→「デプロイ」。表示されたリンクをスマホで開き、ホーム画面に追加します。',
       buyTitle: 'チケットを購入', buySub: '今日の空席を確認するか、そのままSmoozへ。', findTrain: '列車を探す', findTrainSub: '今日残りのラビューと空席',
-      goSmooz: 'Smoozへ', goSmoozSub: 'Smoozのサイトで購入', findTitle: '今日のラビュー', pickFrom: '出発', pickTo: '到着', pickNote: 'この検索のみ', refresh: '↻ 更新', buyOnSmooz: 'Smoozで購入',
+      goSmooz: 'Smoozへ', goSmoozSub: 'Smoozのサイトで購入', findTitle: '今日のラビュー', pickFrom: '出発', pickTo: '到着', pickNote: 'この検索のみ', refresh: '↻ 更新', checkNow: '今すぐメールを確認', buyOnSmooz: 'Smoozで購入',
       stSeats: '空席あり', stFew: '残りわずか', stFull: '満席', inMin: 'あと{n}分', updatedSmooz: '{t}更新 · Smoozより', findLoading: 'Smoozを確認中…',
       noTrains: '今日のラビューはもうありません。', noRoute: 'この区間はSmoozの空席照会に対応していません。', findErr: '列車を読み込めませんでした。Smoozが混み合っている可能性があります。', continueSmooz: 'Smoozで続ける', yourTrain: 'ご乗車の列車', swapDir: '方向を入れ替え',
       share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', shareCar: '{c}号車 · {s}',
@@ -719,10 +725,11 @@
     }
     return '<div class="' + (mini ? 'mini' : 'train') + (extraClass ? ' ' + extraClass : '') + '">' + h + '</div>';
   }
-  var pullStart = 0;
-  function bigTrain(seats) {
+  var pullStart = 0, detailPullAt = 0;
+  /* at: when this train's pull-in started (home uses app start; a History trip uses the moment you opened it) */
+  function bigTrain(seats, at) {
     if (!pullStart) pullStart = Date.now();
-    var el = Date.now() - pullStart, pull = el < 1800;
+    var el = Date.now() - (at || pullStart), pull = el < 1800;
     var html = trainHTML(seats, false, pull ? 'pull' : '');
     if (pull && el > 50) html = html.replace('class="train pull"', 'class="train pull" style="animation-delay:-' + el + 'ms"');
     return '<div class="trainBox">' + html + '</div>' + '<div class="rail"></div><div class="ends"><span>' + t('end1') + '</span><span>' + t('end8') + '</span></div>';
@@ -905,7 +912,7 @@
     $('detailBody').innerHTML = day.tickets.map(function (b) {
       var seats = b.seats.length ? b.seats : (b.cancelledSeats || []);
       var h = '<div class="ticket">' + (b.status === 'CANCELLED' ? '<div class="cancelled">' + t('tagCancelled') + '</div>' : '');
-      h += routeHTML(b, false) + '<div class="tname left">' + esc(trainName(b.train)) + ' · ' + t('laview') + '</div>' + bigTrain(seats);
+      h += routeHTML(b, false) + '<div class="tname left">' + esc(trainName(b.train)) + ' · ' + t('laview') + '</div>' + bigTrain(seats, detailPullAt);
       h += '<div class="facts">' +
         '<div class="fr"><span>' + t('seats') + '</span><b>' + esc(seatText(seats)) + '</b></div>' +
         '<div class="fr"><span>' + t('passengers') + '</span><b>' + esc(pax(b)) + '</b></div>' +
@@ -1503,16 +1510,17 @@
     if (!SHARE && e.target.closest('#changeBtn') && S && S.home.today[selected]) { e.preventDefault(); openFinder(S.home.today[selected]); return; }
     var fake = e.target.closest('a[href^="#"]');
     if (fake && !api) { e.preventDefault(); setStatus('demoLink', false); return; }
-    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#demoExit,#closeSetup,#closeBuy,#showTicket,#closeTicket,#closeTicketX,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
+    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#demoExit,#statusRefresh,#closeSetup,#closeBuy,#showTicket,#closeTicket,#closeTicketX,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
     if (!el) return;
     if (el.hasAttribute('data-dismiss')) { dismiss(el.getAttribute('data-dismiss')); renderHome(); return; }
     if (el.hasAttribute('data-chip')) { selected = +el.getAttribute('data-chip'); renderHome(); }
     else if (el.hasAttribute('data-go')) go(el.getAttribute('data-go'));
-    else if (el.hasAttribute('data-day')) go('detail', el.getAttribute('data-day'));
+    else if (el.hasAttribute('data-day')) { detailPullAt = Date.now(); go('detail', el.getAttribute('data-day')); }
     else if (el.id === 'toHistory') go('history');
     else if (el.id === 'cancelBtn') { if (DEMO) openRefund(); else $('cancelSheet').classList.toggle('hidden'); }
     else if (el.id === 'openSetup') openVeil($('setupVeil'));
     else if (el.id === 'demoExit') demoExit();
+    else if (el.id === 'statusRefresh') resync(true);
     else if (el.getAttribute('data-act') === 'demoRestart') demoRestart();
     else if (el.id === 'showTicket') { renderTicket(); openVeil($('ticketVeil')); }
     else if (el.id === 'closeTicket' || el.id === 'closeTicketX') closeVeil($('ticketVeil'));
@@ -1563,7 +1571,8 @@
   }
   function setStatus(key, busy, vars) {
     lastStatus = [key, busy, vars];
-    $('status').textContent = key ? t(key, vars && vars.hm ? { t: hm(vars.hm) } : vars) : '';
+    $('statusText').textContent = key ? t(key, vars && vars.hm ? { t: hm(vars.hm) } : vars) : '';
+    $('statusRefresh').classList.toggle('hidden', SHARE || !key);
     $('status').classList.toggle('busy', !!busy);
   }
 
