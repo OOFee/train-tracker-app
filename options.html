@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Train Tracker icon options</title>
+<style>
+  body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#1d2a4a,#0b0f17 60%);color:#e8edf5;
+    font:15px/1.45 -apple-system,"Hiragino Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  main{max-width:720px;margin:0 auto;padding:32px 20px 48px}
+  h1{font-size:22px;margin:0 0 4px} p.sub{color:#8592a8;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+  .opt{background:rgba(255,255,255,.04);border:1px solid #222b3a;border-radius:22px;padding:20px 16px 16px;text-align:center}
+  .opt img.big{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .opt b{display:block;margin-top:14px;font-size:17px} .opt span{color:#8592a8;font-size:13px}
+  .home{margin-top:28px;border-radius:26px;padding:22px;background:linear-gradient(160deg,#6b5bd6,#d36a8e 55%,#f2a65a);
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;justify-items:center}
+  .home div{text-align:center;color:#fff;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .home img{width:58px;height:58px;border-radius:50%;display:block;margin-bottom:6px}
+  h2{font-size:15px;margin:32px 0 0;color:#8592a8;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pick an app icon</h1>
+  <p class="sub">Tell Claude the letter.</p>
+  <div class="grid">
+    <div class="opt"><img class="big" src="icons/options/a-seat.svg" alt=""><b>A · Your seat</b><span>The car with your seat lit, like the home screen</span></div>
+    <div class="opt"><img class="big" src="icons/options/b-front.svg" alt=""><b>B · Train front</b><span>Round-nosed express with a big windscreen</span></div>
+    <div class="opt"><img class="big" src="icons/options/c-ticket.svg" alt=""><b>C · Ticket</b><span>Bright blue, easiest to spot</span></div>
+    <div class="opt"><img class="big" src="icons/options/d-route.svg" alt=""><b>D · On the way</b><span>The mini train moving along the route line</span></div>
+  </div>
+  <h2>On an Android home screen</h2>
+  <div class="home">
+    <div><img src="icons/options/a-seat.svg" alt="">A</div>
+    <div><img src="icons/options/b-front.svg" alt="">B</div>
+    <div><img src="icons/options/c-ticket.svg" alt="">C</div>
+    <div><img src="icons/options/d-route.svg" alt="">D</div>
+  </div>
+</main>
+</body>
+</html>
