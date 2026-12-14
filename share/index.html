@@ -91,8 +91,11 @@
   .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
   .more{display:block;text-align:center;font-size:13px;color:var(--dim);margin-top:16px;padding:6px}
   .more:hover{color:var(--blue)}
-  .demo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px dashed var(--line2);font-size:12px;color:var(--dim)}
-  .demo b{color:var(--text);font-weight:600}
+  .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px dashed var(--line2);font-size:12px;color:var(--dim)}
+  .demo b{color:var(--text);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .demo>span:first-child{flex:1 1 200px;min-width:0}
+  .demo .dbtns{display:flex;gap:6px;flex:0 0 auto}
+  .demo button.ghost{background:transparent;color:var(--dim);border:1px solid var(--line2)}
   .demo button{flex:0 0 auto;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer}
   .veil{position:fixed;inset:0;z-index:20;background:rgba(5,8,14,.35);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .38s}
   .veil.show{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
@@ -294,7 +297,7 @@
 
 <section id="home">
   <div class="bar"><div class="lead" id="homeDay"></div><div class="tools"><button class="pill" id="toHistory"></button><span class="toolset"></span></div></div>
-  <div class="wrap hidden" id="demoBar"><div class="demo"><span><b data-t="demoTag"></b> · <span data-t="demoSample"></span> · <span data-t="unofficial"></span></span><button id="openSetup" data-t="setupOwn"></button></div></div>
+  <div class="wrap hidden" id="demoBar"><div class="demo"><span><b data-t="demoTag"></b> · <span data-t="demoSample"></span> · <span data-t="unofficial"></span></span><span class="dbtns"><button id="openSetup" data-t="setupOwn"></button><button id="demoExit" class="ghost hidden" data-t="demoExit"></button></span></div></div>
   <div class="wrap"><div class="homeMain">
     <div id="pending"></div>
     <div id="ticketArea"></div>
@@ -371,7 +374,7 @@
     <li><span data-t="step4"></span></li>
   </ol>
   <div class="upd" id="updBox"><b data-t="updTitle"></b><span data-t="updBody"></span></div>
-  <a class="btn btn-p" id="copyLink" href="TT_TEMPLATE_URL" target="_blank" rel="noopener" data-t="makeCopy"></a>
+  <a class="btn btn-p" id="copyLink" href="https://docs.google.com/spreadsheets/d/1uDUaGmOO5hCEYzbq2R-c-uAZTwX3m4uXDGRINgxt_1A/copy" target="_blank" rel="noopener" data-t="makeCopy"></a>
   <button class="btn btn-s" style="margin-top:8px" id="closeSetup" data-t="close"></button>
   <p class="note" data-t="setupNote"></p>
 </div></div>
@@ -383,6 +386,7 @@
   var SHARE_BASE = 'https://oofee.github.io/train-tracker-app/share/#';
   var shareRaw = (window.TT_SHARE_TEST ? location.hash.length > 1 : (location.hostname === 'oofee.github.io' && /\/share\/(index\.html)?$/.test(location.pathname))) ? location.hash.slice(1) : null;
   var SHARE = shareRaw !== null || (!!window.TT_SHARE_TEST && location.hash.length > 1);
+  var DEMO = !SHARE && (!!window.TT_DEMO || /[?&]demo(&|=|$)/.test(location.search) || (location.hostname === 'oofee.github.io' && /\/demo\/(index\.html)?$/.test(location.pathname)));
   var S = null, selected = 0, clockOffset = 0, view = 'home', detailDate = null, lastStatus = ['', false];
 
   /* ---------- preferences ---------- */
@@ -417,7 +421,7 @@
       noMail: 'Could not check mail. Showing saved trips.', noMailErr: 'Could not check mail: {e}', noLoad: 'Could not load: {e}', upToDate: 'Up to date · {t}',
       end1: 'Car 1 end', end8: 'Car 8 end', carSeats: 'Car {c} · {s}', departs: 'Departs in {d}', onWay: 'On the way', toGo: '{d} to {s}', arrived: 'Arrived', arrivedAt: 'at {t}', closedDep: 'Departed · changes and refunds are closed', closedDone: 'Trip finished · changes and refunds are closed',
       hm: '{h} h {m} min', laview: 'Laview',
-      demoTag: 'Demo', openFull: 'Open full ticket on Smooz', staffHint: 'Staff need the Smooz screen: tap Open full ticket.', tkCar: 'CAR', tkSeats: 'SEATS', bought: 'Bought {t}', savedEmail: 'Saved from email', demoLink: 'Demo: in your own copy this opens your Smooz ticket page.', demoSample: 'sample data', setupOwn: 'Set up your own', setupTitle: 'Set up your own LaView+',
+      demoTag: 'Demo', openFull: 'Open full ticket on Smooz', staffHint: 'Staff need the Smooz screen: tap Open full ticket.', tkCar: 'CAR', tkSeats: 'SEATS', bought: 'Bought {t}', savedEmail: 'Saved from email', demoLink: 'Demo: in your own copy this opens your Smooz ticket page.', demoSample: 'Sample data', setupOwn: 'Make your own copy', setupTitle: 'Set up your own LaView+',
       setupSub: 'Free, about 5 minutes. It runs in your own Google account and only reads your Seibu Smooz ticket emails.',
       step1: 'Tap Make a copy (sign in to Google first). You get your own Sheet with the app inside.',
       step2: 'In your copy, open Extensions, then Apps Script.',
@@ -428,7 +432,7 @@
       stSeats: 'Seats', stFew: 'Few left', stFull: 'Full', inMin: 'in {n} min', updatedSmooz: 'Updated {t} · from Smooz', findLoading: 'Checking Smooz…',
       noTrains: 'No more Laviews today.', noRoute: 'This route is not on Smooz seat search.', findErr: "Couldn't load trains. Smooz may be busy.", continueSmooz: 'Continue on Smooz', yourTrain: 'Your train', swapDir: 'Swap direction',
       share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', shareCar: 'Car {c} · seats {s}',
-      unofficial: 'Unofficial, not made by Seibu', secDemo: 'DEMO', tryDemo: 'Try the demo', tryDemoSub: 'Sample data and a practice booking. Your trips are not used.', tryDemoSubShare: 'See how the app works with sample data', ownCopy: 'Make your own copy', ownCopySub: 'Steps to set it up for your Gmail', ownCopySubShare: 'Track your own Smooz tickets', updTitle: 'Updates', updBody: 'Your copy does not update by itself. To get a new version, delete your copy and the installed app, then do these steps again. Your trips come back from your email.', makeCopy: 'Make a copy', close: 'Close', setupNote: 'Works with tickets bought on Smooz with your Gmail address. Nobody else can open your copy.', switchTheme: 'Switch light or dark', settings: 'Settings', secLang: 'LANGUAGE', language: 'Language', secClock: 'CLOCK', timeFormat: 'Time format', timeFormatSub: '17:30 or 5:30 pm', secRoute: 'MY ROUTE', homeStation: 'Home station', destination: 'Destination', smartDir: 'Smart direction', smartDirSub: 'Before {t} home → destination, after that the way back', mostUsed: 'Most used: {a} → {b}', reset: 'Reset', secSeats: 'SEATS', partySize: 'Party size', partySub: '"Few left" trains warn you when you need 2 or more', less: 'Fewer', more: 'More', fewParty: 'Few left, may not fit {n}', updating: 'Updating…', updateFail: "Couldn't update · {t}"
+      unofficial: 'Unofficial, not made by Seibu', secDemo: 'DEMO', demoExit: 'Exit', demoRestart: 'Start the demo again', demoRestartSub: 'Clears the practice bookings and goes home', tryDemo: 'Try the demo', tryDemoSub: 'Sample data and a practice booking. Your trips are not used.', tryDemoSubShare: 'See how the app works with sample data', ownCopy: 'Make your own copy', ownCopySub: 'Steps to set it up for your Gmail', ownCopySubShare: 'Track your own Smooz tickets', updTitle: 'Updates', updBody: 'Your copy does not update by itself. To get a new version, delete your copy and the installed app, then do these steps again. Your trips come back from your email.', makeCopy: 'Make a copy', close: 'Close', setupNote: 'Works with tickets bought on Smooz with your Gmail address. Nobody else can open your copy.', switchTheme: 'Switch light or dark', settings: 'Settings', secLang: 'LANGUAGE', language: 'Language', secClock: 'CLOCK', timeFormat: 'Time format', timeFormatSub: '17:30 or 5:30 pm', secRoute: 'MY ROUTE', homeStation: 'Home station', destination: 'Destination', smartDir: 'Smart direction', smartDirSub: 'Before {t} home → destination, after that the way back', mostUsed: 'Most used: {a} → {b}', reset: 'Reset', secSeats: 'SEATS', partySize: 'Party size', partySub: '"Few left" trains warn you when you need 2 or more', less: 'Fewer', more: 'More', fewParty: 'Few left, may not fit {n}', updating: 'Updating…', updateFail: "Couldn't update · {t}"
     },
     ja: {
       history: '履歴', backToday: '‹ 今日', backHistory: '‹ 履歴', showTicket: 'チケットを表示', change: '乗車変更', cancel: '払い戻し',
@@ -444,7 +448,7 @@
       noMail: 'メールを確認できませんでした。保存済みの記録を表示しています。', noMailErr: 'メールを確認できませんでした: {e}', noLoad: '読み込めませんでした: {e}', upToDate: '最新 · {t}',
       end1: '1号車側', end8: '8号車側', carSeats: '{c}号車 · {s}', departs: '発車まであと{d}', onWay: '乗車中', toGo: '{s}まであと{d}', arrived: '到着', arrivedAt: '{t}', closedDep: '発車済み · 変更・払い戻しはできません', closedDone: '乗車完了 · 変更・払い戻しはできません',
       hm: '{h}時間{m}分', laview: 'ラビュー',
-      demoTag: 'デモ', openFull: 'Smoozでチケットを開く', staffHint: '係員に見せるのはSmoozの画面です。「Smoozでチケットを開く」をタップ。', tkCar: '号車', tkSeats: '座席', bought: '購入 {t}', savedEmail: 'メールから保存', demoLink: 'デモ: 自分用のコピーではSmoozのチケット画面が開きます。', demoSample: 'サンプルデータ', setupOwn: '自分用に設定', setupTitle: '自分用のLaView+を設定',
+      demoTag: 'デモ', openFull: 'Smoozでチケットを開く', staffHint: '係員に見せるのはSmoozの画面です。「Smoozでチケットを開く」をタップ。', tkCar: '号車', tkSeats: '座席', bought: '購入 {t}', savedEmail: 'メールから保存', demoLink: 'デモ: 自分用のコピーではSmoozのチケット画面が開きます。', demoSample: 'サンプルデータ', setupOwn: '自分用のコピーを作る', setupTitle: '自分用のLaView+を設定',
       setupSub: '無料・約5分。あなたのGoogleアカウント内で動き、西武Smoozのチケットメールだけを読み取ります。',
       step1: '「コピーを作成」をタップ（先にGoogleにログイン）。アプリ入りのシートがあなたのドライブに作成されます。',
       step2: 'コピーしたシートで「拡張機能」→「Apps Script」を開きます。',
@@ -455,7 +459,7 @@
       stSeats: '空席あり', stFew: '残りわずか', stFull: '満席', inMin: 'あと{n}分', updatedSmooz: '{t}更新 · Smoozより', findLoading: 'Smoozを確認中…',
       noTrains: '今日のラビューはもうありません。', noRoute: 'この区間はSmoozの空席照会に対応していません。', findErr: '列車を読み込めませんでした。Smoozが混み合っている可能性があります。', continueSmooz: 'Smoozで続ける', yourTrain: 'ご乗車の列車', swapDir: '方向を入れ替え',
       share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', shareCar: '{c}号車 · {s}',
-      unofficial: '非公式アプリ（西武鉄道とは無関係）', secDemo: 'デモ', tryDemo: 'デモを試す', tryDemoSub: 'サンプルデータと練習予約。あなたの旅程は使われません。', tryDemoSubShare: 'サンプルデータでアプリの動きを見る', ownCopy: '自分用のコピーを作る', ownCopySub: 'あなたのGmail用の設定手順', ownCopySubShare: 'あなたのSmoozチケットを記録', updTitle: 'アップデート', updBody: 'コピーは自動では更新されません。新しいバージョンにするには、コピーとインストールしたアプリを削除し、もう一度この手順を行ってください。旅程はメールから戻ります。', makeCopy: 'コピーを作成', close: '閉じる', setupNote: 'あなたのGmailアドレスでSmoozで購入したチケットに対応しています。あなたのコピーは他の人には開けません。', switchTheme: 'ライト/ダーク切り替え', settings: '設定', secLang: '言語', language: '言語', secClock: '時計', timeFormat: '時刻の表示', timeFormatSub: '17:30 または 午後5:30', secRoute: 'よく使う区間', homeStation: '自宅の駅', destination: '行き先', smartDir: '自動で向きを切り替え', smartDirSub: '{t}まで 自宅→行き先、それ以降は帰り', mostUsed: '一番多い区間: {a} → {b}', reset: 'リセット', secSeats: '座席', partySize: '人数', partySub: '「残りわずか」の列車は2人以上のとき知らせます', less: '減らす', more: '増やす', fewParty: '残りわずか（{n}名は難しいかも）', updating: '更新中…', updateFail: '更新できませんでした · {t}'
+      unofficial: '非公式アプリ（西武鉄道とは無関係）', secDemo: 'デモ', demoExit: '終了', demoRestart: 'デモをやり直す', demoRestartSub: '練習予約を消してホームに戻ります', tryDemo: 'デモを試す', tryDemoSub: 'サンプルデータと練習予約。あなたの旅程は使われません。', tryDemoSubShare: 'サンプルデータでアプリの動きを見る', ownCopy: '自分用のコピーを作る', ownCopySub: 'あなたのGmail用の設定手順', ownCopySubShare: 'あなたのSmoozチケットを記録', updTitle: 'アップデート', updBody: 'コピーは自動では更新されません。新しいバージョンにするには、コピーとインストールしたアプリを削除し、もう一度この手順を行ってください。旅程はメールから戻ります。', makeCopy: 'コピーを作成', close: '閉じる', setupNote: 'あなたのGmailアドレスでSmoozで購入したチケットに対応しています。あなたのコピーは他の人には開けません。', switchTheme: 'ライト/ダーク切り替え', settings: '設定', secLang: '言語', language: '言語', secClock: '時計', timeFormat: '時刻の表示', timeFormatSub: '17:30 または 午後5:30', secRoute: 'よく使う区間', homeStation: '自宅の駅', destination: '行き先', smartDir: '自動で向きを切り替え', smartDirSub: '{t}まで 自宅→行き先、それ以降は帰り', mostUsed: '一番多い区間: {a} → {b}', reset: 'リセット', secSeats: '座席', partySize: '人数', partySub: '「残りわずか」の列車は2人以上のとき知らせます', less: '減らす', more: '増やす', fewParty: '残りわずか（{n}名は難しいかも）', updating: '更新中…', updateFail: '更新できませんでした · {t}'
     }
   };
   function t(key, vars) {
@@ -570,8 +574,9 @@
         seg('setClock', [['24', '24h'], ['12', '12h']], clockMode) + '</div></div>' +
       (SHARE ? '' : routeSeatsHTML(mu)) +
       '<div class="sec">' + t('secDemo') + '</div><div class="grp">' +
-        '<a class="srow lnk" id="setTryDemo" href="' + esc(DEMO_URL) + '" target="_blank" rel="noopener"><div class="l"><b>' + t('tryDemo') + '</b><span>' + esc(t(SHARE ? 'tryDemoSubShare' : 'tryDemoSub')) + '</span></div><span class="chev">›</span></a>' +
-        '<button class="srow lnk" id="setOwn" data-act="setOwn"><div class="l"><b>' + t('ownCopy') + '</b><span>' + esc(t(SHARE ? 'ownCopySubShare' : 'ownCopySub')) + '</span></div><span class="chev">›</span></button></div>';
+        (DEMO ? '' : '<a class="srow lnk" id="setTryDemo" href="' + esc(DEMO_URL) + '" target="_blank" rel="noopener"><div class="l"><b>' + t('tryDemo') + '</b><span>' + esc(t(SHARE ? 'tryDemoSubShare' : 'tryDemoSub')) + '</span></div><span class="chev">›</span></a>') +
+        '<button class="srow lnk" id="setOwn" data-act="setOwn"><div class="l"><b>' + t('ownCopy') + '</b><span>' + esc(t(SHARE ? 'ownCopySubShare' : 'ownCopySub')) + '</span></div><span class="chev">›</span></button>' +
+        (DEMO ? '<button class="srow lnk" id="setDemoRestart" data-act="demoRestart"><div class="l"><b>' + t('demoRestart') + '</b><span>' + esc(t('demoRestartSub')) + '</span></div><span class="chev">›</span></button>' : '') + '</div>';
   }
   function routeSeatsHTML(mu) {
     return '<div class="sec">' + t('secRoute') + '</div><div class="grp">' +
@@ -1175,6 +1180,8 @@
     else if (el.id === 'toHistory') go('history');
     else if (el.id === 'cancelBtn') $('cancelSheet').classList.toggle('hidden');
     else if (el.id === 'openSetup') openVeil($('setupVeil'));
+    else if (el.id === 'demoExit') window.close();
+    else if (el.getAttribute('data-act') === 'demoRestart') { window.TT_MOCK.reset(); closeVeil($('settingsVeil')); S = null; selected = 0; start(); go('home'); }
     else if (el.id === 'showTicket') { renderTicket(); openVeil($('ticketVeil')); }
     else if (el.id === 'closeTicket') closeVeil($('ticketVeil'));
     else if (el.id === 'shareBtn') { shOpt = { ticket: true, change: true, cancel: false, no: false }; shCopied = false; renderShare(); openVeil($('shareVeil')); }
@@ -1214,10 +1221,12 @@
     $('status').classList.toggle('busy', !!busy);
   }
 
-  var DEMO = !!window.TT_DEMO;
   var api = (!DEMO && !SHARE && window.google && google.script && google.script.run) ? google.script.run : null;
   if (SHARE) $('unofficial').classList.remove('hidden');
-  if (DEMO && !SHARE) $('demoBar').classList.remove('hidden');
+  if (DEMO) {
+    $('demoBar').classList.remove('hidden');
+    if (window.opener) $('demoExit').classList.remove('hidden');
+  }
   function call(fn, ok, fail, args) {
     if (api) { var r = api.withSuccessHandler(ok).withFailureHandler(fail); r[fn].apply(r, args || []); }
     else window.TT_MOCK[fn](ok, fail, args || []);
@@ -1283,8 +1292,27 @@
   }, 10000);
 
   /* ---------- mock API: local testing (?empty, ?pending, ?at=HH:MM) and the public demo ---------- */
+  function demoPast(bk, ds) {
+    var rows = [[-1, '17:30', 'ちちぶ29号', 4, '9D'], [-3, '17:00', 'むさし27号', 2, '6A'], [-5, '18:00', 'むさし31号', 5, '3C'], [-8, '17:30', 'ちちぶ29号', 2, '6B'],
+      [-11, '18:30', 'ちちぶ33号', 7, '2A'], [-15, '17:30', 'ちちぶ29号', 2, '6A'], [-19, '17:00', 'むさし27号', 1, '3D'], [-24, '17:30', 'ちちぶ29号', 3, '8C'],
+      [-30, '18:00', 'むさし31号', 2, '6A'], [-38, '17:30', 'ちちぶ29号', 4, '10B'], [-47, '19:00', 'ちちぶ37号', 6, '4D'], [-58, '17:30', 'ちちぶ29号', 2, '6A'],
+      [-71, '17:00', 'むさし27号', 5, '1C'], [-85, '17:30', 'ちちぶ29号', 2, '6B'], [-99, '18:00', 'むさし31号', 3, '7A']];
+    return rows.map(function (r, i) {
+      var arr = r[1] === '17:00' ? '17:31' : r[1] === '17:30' ? '18:05' : r[1] === '18:00' ? '18:31' : r[1] === '18:30' ? '19:05' : '19:35';
+      var x = {};
+      var seats = [{ car: r[3], seat: r[4] }];
+      if (i === 2 || i === 9) {
+        x.changed = true;
+        var t0 = Date.parse(ds(r[0]) + 'T10:00:00+09:00');
+        x.timeline = [{ kind: 'started', at: t0 }, { kind: 'purchase', at: t0 + 60000 }, { kind: 'change', at: t0 + 600000, prev: { train: 'ちちぶ25号', dep: '16:30', seats: [{ car: 4, seat: '10B' }] } }];
+      }
+      if (i === 5 || i === 11) { seats = []; x.status = 'CANCELLED'; x.total = 600; x.refunded = 500; x.cancelledSeats = [{ car: r[3], seat: r[4] }]; }
+      return bk(ds(r[0]), r[1], arr, r[2], seats, x);
+    });
+  }
   if (!api && !SHARE) {
     window.TT_MOCK = (function () {
+      var DM = DEMO;
       var q = location.search;
       var tk = new Date(Date.now() + 9 * 3600000);
       function ds(offset) { return new Date(Date.UTC(tk.getUTCFullYear(), tk.getUTCMonth(), tk.getUTCDate()) + offset * 86400000).toISOString().slice(0, 10); }
@@ -1302,7 +1330,7 @@
       }
       function hm(ms) { var d = new Date(ms + 9 * 3600000); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
       var liveDep = Math.floor((now - 12 * 60000) / 60000) * 60000;
-      var demoLive = window.TT_DEMO && hm(liveDep) < hm(liveDep + 35 * 60000) && hm(liveDep + 3 * 3600000) > hm(liveDep);
+      var demoLive = false && hm(liveDep) < hm(liveDep + 35 * 60000) && hm(liveDep + 3 * 3600000) > hm(liveDep);
       var t1 = demoLive ? bk(today, hm(liveDep), hm(liveDep + 35 * 60000), 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }, { car: 2, seat: '6B' }])
         : bk(today, '17:30', '18:05', 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }, { car: 2, seat: '6B' }]);
       var t2 = demoLive ? bk(today, hm(liveDep + 3 * 3600000), hm(liveDep + 3 * 3600000 + 39 * 60000), 'むさし' + '57号', [{ car: 5, seat: '3C' }])
@@ -1315,25 +1343,28 @@
         bk(ds(-6), '17:30', '18:05', 'ちちぶ' + '29号', [], { status: 'CANCELLED', total: 600, refunded: 500, cancelledSeats: [{ car: 7, seat: '3C' }] }),
         bk(ds(-30), '17:00', '17:31', 'むさし' + '27号', [{ car: 1, seat: '3D' }])
       ];
-      var empty = /empty/.test(q);
+      if (DM) past = demoPast(bk, ds);
+      var empty = DM || /empty/.test(q);
       var todays = empty ? [] : [t1, t2];
       var all = todays.concat(past), days = {};
       all.forEach(function (b) { (days[b.date] = days[b.date] || []).push(b); });
       var pend = /pending/.test(q) ? [{ k: 'x', pay: '#pay', expires: new Date(now + 9 * 3600000 + 7 * 60000).toISOString().slice(0, 16).replace('T', ' '), at: now }] : [];
       var state = {
         today: today, now: now, remaining: 0, syncError: '',
-        home: { today: todays, next: empty ? bk(ds(2), '17:30', '18:05', 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }]) : null, pending: pend },
+        home: { today: todays, next: DM ? null : empty ? bk(ds(2), '17:30', '18:05', 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }]) : null, pending: pend },
         route: { from: '池袋', to: '入間市', pm: true },
         history: {
-          stats: { spent: 58200, trips: 97, avg: 600, seat: { label: 'Car 2 · 6A', count: 41 },
+          stats: DM ? { spent: 9000, trips: 15, avg: 600, seat: { label: 'Car 2 · 6A', count: 6 }, train: { dep: '17:30', train: 'ちちぶ' + '29号', from: '池袋', to: '入間市' }, days: [3, 1, 4, 0, 5, 0, 2], usualDays: [true, false, true, false, true, false, false] } : { spent: 58200, trips: 97, avg: 600, seat: { label: 'Car 2 · 6A', count: 41 },
             train: { dep: '17:30', train: 'ちちぶ' + '29号', from: '池袋', to: '入間市' }, days: [30, 4, 28, 3, 31, 0, 1],
             usualDays: [true, false, true, false, true, false, false] },
           days: Object.keys(days).sort().reverse().map(function (d) { return { date: d, tickets: days[d] }; })
         }
       };
       var loadedAt = Date.now();
+      function reset() { loadedAt = Date.now(); }
       function fresh() { state.now = now + (Date.now() - loadedAt); return JSON.stringify(state); }
       return {
+        reset: reset,
         getState: function (ok) { setTimeout(function () { ok(fresh()); }, 80); },
         sync: function (ok) { setTimeout(function () { ok(fresh()); }, 400); },
         findTrains: function (ok, fail, args) {
