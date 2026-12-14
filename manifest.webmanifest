@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Train Tracker",
-  "short_name": "Trains",
+  "name": "LaView+",
+  "short_name": "LaView+",
   "description": "Today's Laview car and seat, unpaid bookings and trip history.",
   "start_url": "./",
   "scope": "./",
