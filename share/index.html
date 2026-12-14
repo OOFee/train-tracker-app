@@ -85,6 +85,7 @@
   .btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px;border-radius:14px;border:0;font-weight:600;font-size:15px;cursor:pointer;text-align:center}
   .btn-p{background:var(--blue);color:#fff;margin-top:20px}
   .row2{display:flex;gap:8px;margin-top:8px}
+  .closed{margin-top:10px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:13px;text-align:center}
   .btn-s{background:var(--card2);color:var(--text);border:1px solid var(--line2);font-size:14px}
   .btn-d{background:transparent;color:var(--red);border:1px solid var(--redLine);font-size:14px}
   .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
@@ -233,6 +234,10 @@
   .frt i{font-style:normal;color:var(--dim2);font-weight:400}
   .frt button{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--blue2);cursor:pointer;padding:0}
   .flist{border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+  /* finder: header, route, footer and button stay put; only the train list scrolls */
+  #findVeil .panel{display:flex;flex-direction:column;overflow:hidden;max-height:90vh;max-height:90dvh}
+  #findVeil .panel > *{flex:none}
+  #findVeil .flist{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .ftr{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--sep);color:inherit}
   .ftr:last-child{border:0}
   .ftr .tm{font-size:19px;font-weight:700;letter-spacing:-.01em;min-width:52px}
@@ -389,7 +394,7 @@
       adults: '{n} adult', adultsP: '{n} adults', children: '{n} child', childrenP: '{n} children',
       loading: 'Loading…', checking: 'Checking mail…', older: 'Reading older mail · {n} left', limit: 'Gmail limit reached, continuing in 1 min', limitN: 'Gmail limit reached, continuing in 1 min · {n} left',
       noMail: 'Could not check mail. Showing saved trips.', noMailErr: 'Could not check mail: {e}', noLoad: 'Could not load: {e}', upToDate: 'Up to date · {t}',
-      end1: 'Car 1 end', end8: 'Car 8 end', carSeats: 'Car {c} · {s}', departs: 'Departs in {d}', onWay: 'On the way', toGo: '{d} to {s}', arrived: 'Arrived', arrivedAt: 'at {t}',
+      end1: 'Car 1 end', end8: 'Car 8 end', carSeats: 'Car {c} · {s}', departs: 'Departs in {d}', onWay: 'On the way', toGo: '{d} to {s}', arrived: 'Arrived', arrivedAt: 'at {t}', closedDep: 'Departed · changes and refunds are closed', closedDone: 'Trip finished · changes and refunds are closed',
       hm: '{h} h {m} min', laview: 'Laview',
       demoTag: 'Demo', openFull: 'Open full ticket on Smooz', staffHint: 'Staff need the Smooz screen: tap Open full ticket.', tkCar: 'CAR', tkSeats: 'SEATS', bought: 'Bought {t}', savedEmail: 'Saved from email', demoLink: 'Demo: in your own copy this opens your Smooz ticket page.', demoSample: 'sample data', setupOwn: 'Set up your own', setupTitle: 'Set up your own Train Tracker',
       setupSub: 'Free, about 5 minutes. It runs in your own Google account and only reads your Seibu Smooz ticket emails.',
@@ -416,7 +421,7 @@
       adults: '大人{n}名', adultsP: '大人{n}名', children: '小児{n}名', childrenP: '小児{n}名',
       loading: '読み込み中…', checking: 'メールを確認中…', older: '過去のメールを読み込み中 · 残り{n}件', limit: 'Gmailの上限に達しました。1分後に再開', limitN: 'Gmailの上限に達しました。1分後に再開 · 残り{n}件',
       noMail: 'メールを確認できませんでした。保存済みの記録を表示しています。', noMailErr: 'メールを確認できませんでした: {e}', noLoad: '読み込めませんでした: {e}', upToDate: '最新 · {t}',
-      end1: '1号車側', end8: '8号車側', carSeats: '{c}号車 · {s}', departs: '発車まであと{d}', onWay: '乗車中', toGo: '{s}まであと{d}', arrived: '到着', arrivedAt: '{t}',
+      end1: '1号車側', end8: '8号車側', carSeats: '{c}号車 · {s}', departs: '発車まであと{d}', onWay: '乗車中', toGo: '{s}まであと{d}', arrived: '到着', arrivedAt: '{t}', closedDep: '発車済み · 変更・払い戻しはできません', closedDone: '乗車完了 · 変更・払い戻しはできません',
       hm: '{h}時間{m}分', laview: 'ラビュー',
       demoTag: 'デモ', openFull: 'Smoozでチケットを開く', staffHint: '係員に見せるのはSmoozの画面です。「Smoozでチケットを開く」をタップ。', tkCar: '号車', tkSeats: '座席', bought: '購入 {t}', savedEmail: 'メールから保存', demoLink: 'デモ: 自分用のコピーではSmoozのチケット画面が開きます。', demoSample: 'サンプルデータ', setupOwn: '自分用に設定', setupTitle: '自分用のTrain Trackerを設定',
       setupSub: '無料・約5分。あなたのGoogleアカウント内で動き、西武Smoozのチケットメールだけを読み取ります。',
@@ -592,6 +597,13 @@
     if (now >= arr) return { p: 1, html: '<b>' + esc(t('arrived')) + '</b> ' + esc(t('arrivedAt', { t: hm(b.arr) })) };
     return { p: (now - dep) / (arr - dep), html: '<b>' + esc(t('onWay')) + '</b> · ' + esc(t('toGo', { d: dur(Math.ceil((arr - now) / 60000)), s: station(b.to) })) };
   }
+  /* 'before' | 'moving' | 'done': Smooz allows changes and refunds only before departure */
+  function phaseOf(b) {
+    var now = nowMs(), dep = tokyoMs(b.date + ' ' + b.dep), arr = tokyoMs(b.date + ' ' + b.arr);
+    if (arr < dep) arr += 86400000;
+    return now < dep ? 'before' : (now < arr ? 'moving' : 'done');
+  }
+  var phaseShown = '';
   function updateProgress() {
     var b = S && S.home.today[selected];
     if (!b || !$('loco')) return;
@@ -660,11 +672,13 @@
       html += '<div class="tname">' + esc(trainName(b.train)) + ' · ' + t('laview') + ' · ' + yen(cost(b)) + '</div>';
       html += bigTrain(b.seats);
       html += '<button class="btn btn-p" id="showTicket">' + t('showTicket') + '</button>';
-      var multi = b.seats.length > 1;
-      var cancelOk = !SHARE || (multi ? (b.links.refundAll || b.links.refundPart) : b.links.refundAll);
-      var changeBtn = (SHARE && !b.links.change) ? '' : '<a class="btn btn-s" id="changeBtn"' + ' href="' + esc(b.links.change || 'https://www.smooz.jp/Smooz/top.xhtml') + '" target="_blank" rel="noopener"' + '>' + t('change') + '</a>';
+      var multi = b.seats.length > 1, phase = phaseOf(b), open = phase === 'before';
+      phaseShown = selected + ':' + phase;
+      var cancelOk = open && (!SHARE || (multi ? (b.links.refundAll || b.links.refundPart) : b.links.refundAll));
+      var changeBtn = (!open || (SHARE && !b.links.change)) ? '' : '<a class="btn btn-s" id="changeBtn"' + ' href="' + esc(b.links.change || 'https://www.smooz.jp/Smooz/top.xhtml') + '" target="_blank" rel="noopener"' + '>' + t('change') + '</a>';
       var cancelBtn = !cancelOk ? '' : (multi ? '<button class="btn btn-d" id="cancelBtn">' + t('cancel') + '</button>' : linkBtn('btn-d', b.links.refundAll, t('cancel')));
       if (changeBtn || cancelBtn) html += '<div class="row2">' + changeBtn + cancelBtn + '</div>';
+      else if (!open) html += '<div class="closed" id="closedNote">' + esc(t(phase === 'done' ? 'closedDone' : 'closedDep')) + '</div>';
       if (multi && cancelOk) {
         html += '<div class="sheet hidden" id="cancelSheet"><p>' + esc(t('cancelWhich', { n: b.seats.length })) + '</p>' +
           (SHARE && !b.links.refundPart ? '' : linkBtn('btn-s', b.links.refundPart, t('someSeats'))) + (SHARE && !b.links.refundAll ? '' : linkBtn('btn-d', b.links.refundAll, t('allSeats', { n: b.seats.length }))) + '</div>';
@@ -1140,7 +1154,9 @@
     if (api) { var r = api.withSuccessHandler(ok).withFailureHandler(fail); r[fn].apply(r, args || []); }
     else window.TT_MOCK[fn](ok, fail, args || []);
   }
+  var syncing = false, lastSyncAt = 0, followUps = [];
   function syncLoop(rounds) {
+    syncing = true;
     call('sync', function (json) {
       apply(json, true);
       if (S.syncError) {
@@ -1149,6 +1165,7 @@
           setTimeout(function () { syncLoop(rounds + 1); }, 65000);
         } else {
           setStatus('noMailErr', false, { e: S.syncError.slice(0, 140) });
+          syncDone();
         }
         return;
       }
@@ -1157,9 +1174,29 @@
         setTimeout(function () { syncLoop(rounds + 1); }, 1500);
       } else {
         setStatus('upToDate', false, { hm: tokyoHM() });
+        syncDone();
       }
-    }, function () { setStatus('noMail', false); });
+    }, function () { setStatus('noMail', false); syncDone(); });
   }
+  function syncDone() { syncing = false; lastSyncAt = Date.now(); }
+  /* check mail again when the app comes back on screen (e.g. after changing a seat on Smooz) */
+  function resync(force) {
+    if (!S || SHARE || syncing || document.visibilityState === 'hidden') return;
+    if (!force && Date.now() - lastSyncAt < 20000) return;
+    setStatus('checking', true);
+    syncLoop(0);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') resync(false); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) resync(true); });
+  window.addEventListener('focus', function () { resync(false); });
+  /* after a Smooz link (change, cancel, buy, pay) the email can take a minute: check again a few times */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href*="smooz.jp"]') : null;
+    if (!a || SHARE) return;
+    followUps.forEach(clearTimeout);
+    followUps = [45000, 120000, 300000].map(function (ms) { return setTimeout(function () { resync(true); }, ms); });
+  }, true);
+  setInterval(function () { resync(false); }, 300000);
   function start() {
     renderStatic();
     setStatus('loading', true);
@@ -1171,7 +1208,8 @@
   }
   setInterval(function () {
     if (!S) return;
-    if (livePending().length !== pendShown || selected >= S.home.today.length) { renderHome(); return; }
+    var cur = S.home.today[selected];
+    if (livePending().length !== pendShown || selected >= S.home.today.length || (cur && selected + ':' + phaseOf(cur) !== phaseShown)) { renderHome(); return; }
     renderPending();
     updateProgress();
   }, 10000);
