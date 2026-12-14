@@ -1006,19 +1006,24 @@
     if (p) { p.style.transition = ''; p.style.transform = ''; }
     v.classList.remove('show');
   }
+  /* true when something scrollable between the touch point and the panel is not at its top (e.g. the share preview) */
+  function innerScrolled(t, p) {
+    for (var n = t; n && n !== p; n = n.parentNode) { if (n.scrollTop > 0) return true; }
+    return false;
+  }
   (function () {
     var d = null;
     document.addEventListener('pointerdown', function (e) {
       var p = e.target.closest ? e.target.closest('.veil .panel') : null;
       if (d || !p || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      d = { p: p, y0: e.clientY, t0: e.timeStamp, id: e.pointerId, on: false, dy: 0, v: 0, ly: e.clientY, lt: e.timeStamp };
+      d = { p: p, tg: e.target, y0: e.clientY, t0: e.timeStamp, id: e.pointerId, on: false, dy: 0, v: 0, ly: e.clientY, lt: e.timeStamp };
     });
     document.addEventListener('pointermove', function (e) {
       if (!d || e.pointerId !== d.id) return;
       var dy = e.clientY - d.y0;
       if (!d.on) {
         if (Math.abs(dy) < 6) return;
-        if (dy < 0 || d.p.scrollTop > 0) { d = null; return; }
+        if (dy < 0 || d.p.scrollTop > 0 || innerScrolled(d.tg, d.p)) { d = null; return; }
         d.on = true;
         d.p.style.transition = 'none'; d.p.style.userSelect = 'none'; d.p.style.webkitUserSelect = 'none';
         try { d.p.setPointerCapture(e.pointerId); } catch (x) {}
@@ -1046,7 +1051,7 @@
     document.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
     document.addEventListener('touchmove', function (e) {
       var p = e.target.closest ? e.target.closest('.veil .panel') : null;
-      if (e.touches.length === 1 && p && p.scrollTop <= 0 && e.touches[0].clientY - ty > 6 && e.cancelable) e.preventDefault();
+      if (e.touches.length === 1 && p && p.scrollTop <= 0 && !innerScrolled(e.target, p) && e.touches[0].clientY - ty > 6 && e.cancelable) e.preventDefault();
     }, { passive: false });
     document.addEventListener('pointerup', end);
     document.addEventListener('pointercancel', end);
@@ -1117,7 +1122,8 @@
     S = JSON.parse(json);
     clockOffset = S.now - Date.now();
     if (!keepSelection) selected = defaultSelection();
-    renderSettings();
+    var sb = document.getElementById('settingsBody');
+    if (!(sb && sb.contains(document.activeElement))) renderSettings(); /* never rebuild a picker the user has open */
     renderHome();
     if (view === 'history') renderHistory();
   }
