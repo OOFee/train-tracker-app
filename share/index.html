@@ -303,10 +303,14 @@
   html.share #toHistory,html.share #shareBtn{display:none !important}
   /* practice booking (demo only) */
   html.prOpen,html.prOpen body{overflow:hidden}
-  #practice{position:fixed;inset:0;z-index:15;background:var(--bg);display:flex;flex-direction:column}
+  #practice{position:fixed;inset:var(--prTop,0px) 0 0 0;z-index:15;background:var(--bg);display:flex;flex-direction:column}
   .prIn{width:100%;max-width:460px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}
   .prh{padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line);flex:none}
   .prTop{display:flex;align-items:center;gap:10px}
+  #practice.below .prh{padding-top:12px}
+  .tkx{display:flex;align-items:center;justify-content:flex-end;margin:-2px 0 8px}
+  .tkx .xbtn{flex:0 0 32px}
+  .panel:focus,#prTitle:focus{outline:none}
   .prBack svg{width:18px;height:18px}
   .prBack[hidden]{display:flex;visibility:hidden}
   .prTag{display:inline-block;font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--few);border:1px solid rgba(243,177,61,.45);border-radius:6px;padding:3px 7px;white-space:nowrap}
@@ -398,6 +402,7 @@
 
 <div class="veil" id="ticketVeil"><div class="panel" role="dialog" aria-modal="true">
   <div class="grab"></div>
+  <div class="tkx"><button class="xbtn" id="closeTicketX" aria-label="Close" data-aria="close">✕</button></div>
   <div id="ticketCard"></div>
   <div id="ticketOpen"></div>
   <div class="row2"><button class="btn btn-s" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="share"></span></button><button class="btn btn-s" id="closeTicket" data-t="close"></button></div>
@@ -503,7 +508,7 @@
       noTrains: 'No more Laviews today.', noRoute: 'This route is not on Smooz seat search.', findErr: "Couldn't load trains. Smooz may be busy.", continueSmooz: 'Continue on Smooz', yourTrain: 'Your train', swapDir: 'Swap direction',
       share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', shareCar: 'Car {c} · seats {s}',
       unofficial: 'Unofficial, not made by Seibu', secDemo: 'DEMO', demoExit: 'Exit', demoRestart: 'Start the demo again', demoRestartSub: 'Clears the practice bookings and goes home', tryDemo: 'Try the demo', tryDemoSub: 'Sample data and a practice booking. Your trips are not used.', tryDemoSubShare: 'See how the app works with sample data', ownCopy: 'Make your own copy', ownCopySub: 'Steps to set it up for your Gmail', ownCopySubShare: 'Track your own Smooz tickets', updTitle: 'Updates', updBody: 'Your copy does not update by itself. To get a new version, delete your copy and the installed app, then do these steps again. Your trips come back from your email.', makeCopy: 'Make a copy', close: 'Close', setupNote: 'Works with tickets bought on Smooz with your Gmail address. Nobody else can open your copy.', switchTheme: 'Switch light or dark', settings: 'Settings', secLang: 'LANGUAGE', language: 'Language', secClock: 'CLOCK', timeFormat: 'Time format', timeFormatSub: '17:30 or 5:30 pm', secRoute: 'MY ROUTE', homeStation: 'Home station', destination: 'Destination', smartDir: 'Smart direction', smartDirSub: 'Before {t} home → destination, after that the way back', mostUsed: 'Most used: {a} → {b}', reset: 'Reset', secSeats: 'SEATS', partySize: 'Party size', partySub: '"Few left" trains warn you when you need 2 or more', less: 'Fewer', more: 'More', fewParty: 'Few left, may not fit {n}', updating: 'Updating…', updateFail: "Couldn't update · {t}",
-      prTag: 'PRACTICE BOOKING', prBack: 'Back', prPickTrain: 'Pick a train', prToday: 'today', prPerson: '{n} person', prPeople: '{n} people', prNextSeats: 'Next: seats',
+      prTag: 'PRACTICE BOOKING', prTagRf: 'PRACTICE', prBack: 'Back', prPickTrain: 'Pick a train', prToday: 'today', prPerson: '{n} person', prPeople: '{n} people', prNextSeats: 'Next: seats',
       prPickSeats: 'Pick seats', prChoose: 'choose {n}', prPicked: '{k} of {n} picked', prOneCar: 'Pick all seats in one car. Switching car clears your picks.', prTaken: 'Taken', prYours: 'Yours', prWindow: 'Window: A and D', prNextCheck: 'Next: check', prCarN: 'Car {c}', prSeatAria: 'Car {c} seat {s}',
       prCheck: 'Check and pay', prCheckSub: 'Nothing is charged. This is practice.', prTrain: 'Train', prLeaves: 'Leaves', prArrives: 'Arrives', prCarSeats: 'Car · seats', prPeopleK: 'People', prTotal: 'Total',
       prNote: 'Practice only: no card details, no real ticket. In your own copy this step happens on Smooz.', prPay: 'Pay {v} (practice)', prPayChange: 'Confirm change (practice)',
@@ -537,7 +542,7 @@
       noTrains: '今日のラビューはもうありません。', noRoute: 'この区間はSmoozの空席照会に対応していません。', findErr: '列車を読み込めませんでした。Smoozが混み合っている可能性があります。', continueSmooz: 'Smoozで続ける', yourTrain: 'ご乗車の列車', swapDir: '方向を入れ替え',
       share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', shareCar: '{c}号車 · {s}',
       unofficial: '非公式アプリ（西武鉄道とは無関係）', secDemo: 'デモ', demoExit: '終了', demoRestart: 'デモをやり直す', demoRestartSub: '練習予約を消してホームに戻ります', tryDemo: 'デモを試す', tryDemoSub: 'サンプルデータと練習予約。あなたの旅程は使われません。', tryDemoSubShare: 'サンプルデータでアプリの動きを見る', ownCopy: '自分用のコピーを作る', ownCopySub: 'あなたのGmail用の設定手順', ownCopySubShare: 'あなたのSmoozチケットを記録', updTitle: 'アップデート', updBody: 'コピーは自動では更新されません。新しいバージョンにするには、コピーとインストールしたアプリを削除し、もう一度この手順を行ってください。旅程はメールから戻ります。', makeCopy: 'コピーを作成', close: '閉じる', setupNote: 'あなたのGmailアドレスでSmoozで購入したチケットに対応しています。あなたのコピーは他の人には開けません。', switchTheme: 'ライト/ダーク切り替え', settings: '設定', secLang: '言語', language: '言語', secClock: '時計', timeFormat: '時刻の表示', timeFormatSub: '17:30 または 午後5:30', secRoute: 'よく使う区間', homeStation: '自宅の駅', destination: '行き先', smartDir: '自動で向きを切り替え', smartDirSub: '{t}まで 自宅→行き先、それ以降は帰り', mostUsed: '一番多い区間: {a} → {b}', reset: 'リセット', secSeats: '座席', partySize: '人数', partySub: '「残りわずか」の列車は2人以上のとき知らせます', less: '減らす', more: '増やす', fewParty: '残りわずか（{n}名は難しいかも）', updating: '更新中…', updateFail: '更新できませんでした · {t}',
-      prTag: '練習予約', prBack: '戻る', prPickTrain: '列車を選ぶ', prToday: '今日', prPerson: '{n}名', prPeople: '{n}名', prNextSeats: '次へ: 座席',
+      prTag: '練習予約', prTagRf: '練習', prBack: '戻る', prPickTrain: '列車を選ぶ', prToday: '今日', prPerson: '{n}名', prPeople: '{n}名', prNextSeats: '次へ: 座席',
       prPickSeats: '座席を選ぶ', prChoose: '{n}席を選択', prPicked: '{n}席中{k}席を選択', prOneCar: '座席は1つの号車から選びます。号車を変えると選択は解除されます。', prTaken: '購入済み', prYours: '選択中', prWindow: '窓側: AとD', prNextCheck: '次へ: 確認', prCarN: '{c}号車', prSeatAria: '{c}号車 {s}',
       prCheck: '確認とお支払い', prCheckSub: '料金はかかりません。練習です。', prTrain: '列車', prLeaves: '発車', prArrives: '到着', prCarSeats: '号車・座席', prPeopleK: '人数', prTotal: '合計',
       prNote: '練習のみ: カード情報は不要で、本物のチケットは発行されません。自分用のコピーでは、この手順はSmoozで行います。', prPay: '{v}を支払う（練習）', prPayChange: '変更を確定（練習）',
@@ -1051,7 +1056,7 @@
   }
 
   /* ---------- practice booking, change and refund (demo only; nothing leaves the page) ---------- */
-  var PR = null, prReq = 0, prDepth = 0, prUnwind = false;
+  var PR = null, prReq = 0, prDepth = 0, prUnwind = false, prStepAt = 0, prOpener = null;
   var PR_FARE = 600; /* per seat, the same as every sample booking */
   var ICON_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
   var ICON_TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -1076,26 +1081,45 @@
     var old = o.old || null, route = o.route || (old ? { from: old.from, to: old.to } : null);
     if (!route) { var h = homeStn(), d = destStn(); route = smartOn() && hmMins(tokyoHM()) >= 14 * 60 ? { from: d, to: h } : { from: h, to: d }; }
     PR = { old: old, route: route, step: 1, trains: null, train: null, car: 1, picks: [], n: old ? Math.max(1, old.seats.length) : partySize() };
-    prDepth = 0; prUnwind = false;
+    prDepth = 0; prUnwind = false; prStepAt = 0;
+    prOpener = document.activeElement;
+    window.scrollTo(0, 0);
     $('practice').classList.remove('hidden');
     document.documentElement.classList.add('prOpen');
+    prPos();
     prPush();
     prLoad();
     if (o.train) { prSetTrain(o.train); PR.step = 2; prPush(); }
     prRender();
   }
+  /* the demo bar stays visible: the practice view starts just below it */
+  function prPos() {
+    var bar = $('demoBar'), d = bar && bar.querySelector('.demo'), top = 0;
+    if (d && !bar.classList.contains('hidden') && !$('home').classList.contains('hidden') && d.offsetHeight) top = Math.max(0, Math.ceil(d.getBoundingClientRect().bottom + 10));
+    document.documentElement.style.setProperty('--prTop', top + 'px');
+    $('practice').classList.toggle('below', top > 0);
+  }
+  window.addEventListener('resize', function () { if (PR) prPos(); });
   function prLoad() {
     var req = ++prReq;
     call('findTrains', function (json) {
       if (!PR || req !== prReq) return;
       var r = JSON.parse(json), now = hmMins(tokyoHM());
-      PR.trains = (r.trains || []).filter(function (tr) { return hmMins(tr.dep) >= now; }).slice(0, 5);
+      PR.err = r.error ? (r.error === 'Unknown station' ? 'noRoute' : 'findErr') : '';
+      var all = (r.trains || []).filter(function (tr) { return hmMins(tr.dep) >= now; });
+      PR.trains = all.slice(0, 5);
+      /* the chosen train is always in the list, so the selection is never invisible */
+      if (PR.train && !PR.trains.some(function (tr) { return prSameTrain(tr, PR.train); })) {
+        PR.trains.push(all.filter(function (tr) { return prSameTrain(tr, PR.train); })[0] || PR.train);
+        PR.trains.sort(function (a, b) { return hmMins(a.dep) - hmMins(b.dep); });
+      }
       if (!PR.train) {
-        var pick = PR.trains.filter(function (tr) { return tr.status !== 'full' && !prSameTrain(tr, PR.old); })[0];
+        var ok = PR.trains.filter(function (tr) { return tr.status !== 'full' && !prSameTrain(tr, PR.old); });
+        var pick = ok.filter(function (tr) { return tr.status === 'seats'; })[0] || ok[0];
         if (pick) prSetTrain(pick);
       }
       if (PR.step === 1) prRender();
-    }, function () { if (PR && req === prReq) { PR.trains = []; if (PR.step === 1) prRender(); } }, [PR.route.from, PR.route.to, false]);
+    }, function () { if (PR && req === prReq) { PR.trains = []; PR.err = 'findErr'; if (PR.step === 1) prRender(); } }, [PR.route.from, PR.route.to, false]);
   }
   /* a new train starts on the car with the most free seats */
   function prSetTrain(tr) {
@@ -1111,7 +1135,7 @@
     var dots = '';
     for (var i = 1; i <= 4; i++) dots += '<i class="' + (i <= step ? 'on' : '') + '"></i>';
     return '<div class="prh"><div class="prTop"><button class="ico prBack" id="prBack" data-act="prBack" aria-label="' + esc(t('prBack')) + '"' + (step === 4 ? ' hidden' : '') + '>' + ICON_BACK + '</button>' +
-      '<span class="prTag">' + esc(t('prTag')) + '</span></div>' + (title ? '<h3 id="prTitle">' + esc(title) + '</h3><small id="prSub">' + esc(sub) + '</small>' : '') + '<div class="prDots">' + dots + '</div></div>';
+      '<span class="prTag">' + esc(t('prTag')) + '</span></div>' + (title ? '<h3 id="prTitle" tabindex="-1">' + esc(title) + '</h3><small id="prSub">' + esc(sub) + '</small>' : '') + '<div class="prDots">' + dots + '</div></div>';
   }
   function prFoot(act, label, ok) {
     return '<div class="prf"><button class="btn btn-p" id="prNext" data-act="' + act + '"' + (ok ? '' : ' aria-disabled="true" disabled') + '>' + esc(label) + '</button></div>';
@@ -1119,18 +1143,23 @@
   function prRender() {
     if (!PR) return;
     var el = $('practice'), body = el.querySelector('.prb'), keep = body && el.getAttribute('data-step') === String(PR.step) ? body.scrollTop : 0;
-    var P = PR, tr = P.train, html = '';
+    var ae = document.activeElement, aKey = ae && el.contains(ae) ? (ae.id === 'prTitle' ? '#title' : ae.getAttribute('data-act') ? ae.getAttribute('data-act') + '|' + (ae.getAttribute('data-v') || '') : '') : '';
+    var stepChanged = el.getAttribute('data-step') !== String(PR.step);
+    var P = PR, tr = P.train, html = '', nowM = hmMins(tokyoHM()), nextDone = false;
     if (P.step === 1) {
       html += prHead(P.old ? t('change') : t('prPickTrain'), station(P.route.from) + ' → ' + station(P.route.to) + ' · ' + t('prToday') + ' · ' + prPeople(P.n), 1) + '<div class="prb">';
       if (!P.trains) {
         var sk = '';
         for (var i = 0; i < 4; i++) sk += '<div class="ftr skel"><div class="tm">00:00</div><div class="fi"><b>Laview 00</b></div><div class="fm"><div class="sv"></div></div></div>';
         html += '<div class="flist">' + sk + '</div>';
-      } else if (!P.trains.length) html += '<div class="flist"><div class="fmsg">' + esc(t('noTrains')) + '</div></div>';
+      } else if (!P.trains.length) html += '<div class="flist"><div class="fmsg">' + esc(t(P.err || 'noTrains')) + '</div></div>';
       else html += '<div class="flist still" id="prList">' + P.trains.map(function (x, i) {
+        var left = hmMins(x.dep) - nowM, isNext = !nextDone && left >= 0;
+        if (isNext) nextDone = true;
+        var soon = isNext && left < 60 ? ' · <span class="soon">' + esc(t('inMin', { n: left })) + '</span>' : '';
         var mine = prSameTrain(x, P.old) ? ' · <span class="mine">' + esc(t('yourTrain')) + '</span>' : '';
-        return '<button class="ftr" data-act="prTrain" data-v="' + i + '" aria-pressed="' + prSameTrain(x, tr) + '"' + (x.status === 'full' ? ' disabled' : '') + '>' +
-          '<div class="tm">' + esc(hm(x.dep)) + '</div><div class="fi"><b>' + esc(trainName(x.train)) + '</b><span>→ ' + esc(hm(x.arr)) + mine + '</span></div>' +
+        return '<button class="ftr' + (isNext ? ' next' : '') + '" data-act="prTrain" data-v="' + i + '" aria-pressed="' + prSameTrain(x, tr) + '"' + (x.status === 'full' ? ' disabled' : '') + '>' +
+          '<div class="tm">' + esc(hm(x.dep)) + '</div><div class="fi"><b>' + esc(trainName(x.train)) + '</b><span>→ ' + esc(hm(x.arr)) + soon + mine + '</span></div>' +
           '<div class="fm">' + seatGrid(x, i) + '<div class="flbl ' + esc(x.status) + '">' + esc(statusLabel(x)) + '</div></div></button>';
       }).join('') + '</div>';
       html += '</div>' + prFoot('prNext', t('prNextSeats'), !!tr && tr.status !== 'full');
@@ -1142,7 +1171,7 @@
         for (var j = 0; j < 4; j++) {
           var sn = r + 'ABCD'.charAt(j), me = P.picks.indexOf(sn) >= 0;
           if (j === 2) rows += '<span class="prAisle"></span>';
-          rows += '<button class="prSeat" data-act="prSeat" data-v="' + sn + '" aria-pressed="' + me + '" aria-label="' + esc(t('prSeatAria', { c: P.car, s: sn })) + '"' + (taken[sn] ? ' disabled' : '') + '>' + 'ABCD'.charAt(j) + '</button>';
+          rows += '<button class="prSeat" data-act="prSeat" data-v="' + sn + '" aria-pressed="' + me + '" aria-label="' + esc(t('prSeatAria', { c: P.car, s: sn }) + (taken[sn] ? ', ' + t('prTaken') : '')) + '"' + (taken[sn] ? ' disabled' : '') + '>' + 'ABCD'.charAt(j) + '</button>';
         }
         rows += '</div>';
       }
@@ -1166,18 +1195,25 @@
         prFoot('prPay', P.old ? t('prPayChange') : t('prPay', { v: yen(PR_FARE * P.n) }), true);
     } else {
       html += prHead('', '', 4) + '<div class="prb"><div class="prDone"><div class="ck">' + ICON_TICK + '</div>' +
-        '<h2 id="prTitle">' + esc(t(P.old ? 'prChanged' : 'prBooked')) + '</h2><p id="prSum">' + esc(trainName(tr.train) + ' · ' + hm(tr.dep) + ' · ' + t('carSeats', { c: P.car, s: P.picks.slice().sort(prSeatSort).join(', ') })) + '</p>' +
+        '<h2 id="prTitle" tabindex="-1">' + esc(t(P.old ? 'prChanged' : 'prBooked')) + '</h2><p id="prSum">' + esc(trainName(tr.train) + ' · ' + hm(tr.dep) + ' · ' + t('carSeats', { c: P.car, s: P.picks.slice().sort(prSeatSort).join(', ') })) + '</p>' +
         '<p class="s">' + esc(t('prDoneNote')) + '</p></div></div>' + prFoot('prSee', t('prSee'), true);
     }
     el.innerHTML = '<div class="prIn">' + html + '</div>';
     el.setAttribute('data-step', String(P.step));
     if (keep) el.querySelector('.prb').scrollTop = keep;
+    var fx = null;
+    if (stepChanged) fx = $('prTitle') || $('prNext');
+    else if (aKey === '#title') fx = $('prTitle');
+    else if (aKey) { var cs = el.querySelectorAll('[data-act]'); for (var k = 0; k < cs.length; k++) if (cs[k].getAttribute('data-act') + '|' + (cs[k].getAttribute('data-v') || '') === aKey) fx = cs[k]; }
+    if (fx) { try { fx.focus({ preventScroll: true }); } catch (e) {} }
   }
+  function prQuick() { return Date.now() - prStepAt < 350; }
   function prNext() {
     var P = PR;
+    if (prQuick()) return;
     if (P.step === 1 && !(P.train && P.train.status !== 'full')) return;
     if (P.step === 2 && P.picks.length !== P.n) return;
-    P.step++; prPush(); prRender();
+    P.step++; prStepAt = Date.now(); prPush(); prRender();
     var b = $('practice').querySelector('.prb'); if (b) b.scrollTop = 0;
   }
   /* one step back; step 1 closes; the done step is left with See it in the app */
@@ -1191,6 +1227,8 @@
   function prClose() {
     if (prDepth > 0) { var d = prDepth; prDepth = 0; prUnwind = true; try { history.go(-d); } catch (e) { prUnwind = false; } }
     PR = null; ++prReq;
+    var op = prOpener; prOpener = null;
+    if (op && op.focus && document.contains(op)) { try { op.focus({ preventScroll: true }); } catch (e) {} }
     $('practice').classList.add('hidden');
     $('practice').innerHTML = '';
     document.documentElement.classList.remove('prOpen');
@@ -1202,15 +1240,17 @@
     prBack();
   });
   function prPay() {
+    if (prQuick()) return;
     var P = PR, tr = P.train;
     var nb = { date: S.today, train: tr.train, from: tr.from, dep: tr.dep, to: tr.to, arr: tr.arr, adults: P.n, total: PR_FARE * P.n,
       seats: P.picks.slice().sort(prSeatSort).map(function (s) { return { car: P.car, seat: s }; }) };
     var r = window.TT_MOCK.practiceBook(nb, P.old ? P.old.no : '', nowMs());
     apply(r.json, true);
     S.home.today.forEach(function (b, i) { if (b.no === r.no) selected = i; });
-    P.step = 4; prPush(); prRender();
+    P.step = 4; prStepAt = Date.now(); prPush(); prRender();
   }
   function prSee() {
+    if (prQuick()) return;
     prClose();
     pullStart = 0;
     go('home');
@@ -1220,7 +1260,7 @@
     var b = S && S.home.today[selected];
     if (!b) return;
     var back = Math.max(0, b.total - b.refunded - 100 * b.seats.length);
-    $('refundBody').innerHTML = '<span class="prTag">' + esc(t('prTag')) + '</span><div class="grp">' +
+    $('refundBody').innerHTML = '<span class="prTag">' + esc(t('prTagRf')) + '</span><div class="grp">' +
       '<div class="kv"><span>' + esc(t('prTrain')) + '</span><b>' + esc(trainName(b.train) + ' · ' + hm(b.dep)) + '</b></div>' +
       '<div class="kv"><span>' + esc(t('prCarSeats')) + '</span><b>' + esc(seatText(b.seats)) + '</b></div></div>' +
       '<p class="note" id="refundNote">' + esc(t('rfBack', { v: yen(back), f: yen(cost(b) - back) })) + '</p>' +
@@ -1348,12 +1388,21 @@
   }
 
   /* ---------- drawers: open/close + swipe down ---------- */
-  function openVeil(v) { v.classList.add('show'); }
+  var veilOpener = {};
+  function openVeil(v) {
+    if (!v.classList.contains('show')) veilOpener[v.id] = document.activeElement;
+    v.classList.add('show');
+    var p = v.querySelector('.panel');
+    if (p) { p.setAttribute('tabindex', '-1'); try { p.focus({ preventScroll: true }); } catch (e) {} }
+  }
   function closeVeil(v) {
     if (v.id === 'findVeil') closePick();
     var p = v.querySelector('.panel');
     if (p) { p.style.transition = ''; p.style.transform = ''; }
+    var was = v.classList.contains('show');
     v.classList.remove('show');
+    var op = veilOpener[v.id]; veilOpener[v.id] = null;
+    if (was && op && op.focus && document.contains(op)) { try { op.focus({ preventScroll: true }); } catch (e) {} }
   }
   /* true when something scrollable between the touch point and the panel is not at its top (e.g. the share preview) */
   function innerScrolled(t, p) {
@@ -1415,7 +1464,7 @@
     if (view === 'detail') renderDetail(detailDate);
     if ($('ticketVeil').classList.contains('show')) renderTicket();
     if ($('shareVeil').classList.contains('show')) renderShare();
-    if (PR) prRender();
+    if (PR) { prRender(); prPos(); }
     if ($('refundVeil').classList.contains('show')) openRefund();
     if ($('findVeil').classList.contains('show') && findRoute) { renderFindRoute(); $('findGo').textContent = t(findMode.label); renderFindResult(); }
     setStatus(lastStatus[0], lastStatus[1], lastStatus[2]);
@@ -1428,7 +1477,11 @@
     window.scrollTo(0, 0);
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && pickEnd) { e.preventDefault(); closePick(true); }
+    if (e.key !== 'Escape') return;
+    if (pickEnd) { e.preventDefault(); closePick(true); return; }
+    var shown = document.querySelectorAll('.veil.show');
+    if (shown.length) { e.preventDefault(); closeVeil(shown[shown.length - 1]); return; }
+    if (PR) { e.preventDefault(); if (PR.step === 4) prSee(); else prClose(); }
   });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'setHome') { if (e.target.value === destStn()) pref('dest', homeStn()); pref('home', e.target.value); renderSettings(); }
@@ -1448,7 +1501,7 @@
     if (!SHARE && e.target.closest('#changeBtn') && S && S.home.today[selected]) { e.preventDefault(); openFinder(S.home.today[selected]); return; }
     var fake = e.target.closest('a[href^="#"]');
     if (fake && !api) { e.preventDefault(); setStatus('demoLink', false); return; }
-    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#closeSetup,#closeBuy,#showTicket,#closeTicket,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
+    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#closeSetup,#closeBuy,#showTicket,#closeTicket,#closeTicketX,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
     if (!el) return;
     if (el.hasAttribute('data-dismiss')) { dismiss(el.getAttribute('data-dismiss')); renderHome(); return; }
     if (el.hasAttribute('data-chip')) { selected = +el.getAttribute('data-chip'); renderHome(); }
@@ -1460,7 +1513,7 @@
     else if (el.id === 'demoExit') window.close();
     else if (el.getAttribute('data-act') === 'demoRestart') { window.TT_MOCK.reset(); closeVeil($('settingsVeil')); S = null; selected = 0; start(); go('home'); }
     else if (el.id === 'showTicket') { renderTicket(); openVeil($('ticketVeil')); }
-    else if (el.id === 'closeTicket') closeVeil($('ticketVeil'));
+    else if (el.id === 'closeTicket' || el.id === 'closeTicketX') closeVeil($('ticketVeil'));
     else if (el.id === 'shareBtn') { shOpt = { ticket: true, change: true, cancel: false, no: false }; shCopied = false; renderShare(); openVeil($('shareVeil')); }
     else if (el.id === 'closeShare') closeVeil($('shareVeil'));
     else if (el.id === 'shareGo') doShare();
