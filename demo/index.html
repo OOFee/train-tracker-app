@@ -101,12 +101,15 @@
   .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
   .more{display:block;text-align:center;font-size:13px;color:var(--dim);margin-top:10px;padding:12px 6px}
   .more:hover{color:var(--blue)}
-  .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px dashed var(--line2);font-size:12px;color:var(--dim)}
-  .demo b{color:var(--text);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-  .demo>span:first-child{flex:1 1 200px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+  #demoBar{position:relative;z-index:20}
+  .demo{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) max(12px, calc(50% - 218px)) 6px;background:var(--card);border-bottom:1px solid var(--line);font-size:11px;line-height:1.25;color:var(--dim)}
+  .demo b{flex:0 0 auto;color:var(--blue2);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+  .demo>span:first-of-type{flex:1 1 0;min-width:0;font-size:10.5px;overflow-wrap:anywhere}
   .demo .dbtns{display:flex;gap:6px;flex:0 0 auto}
-  .demo button.ghost{background:transparent;color:var(--dim);border:1px solid var(--line2)}
-  .demo button{flex:0 0 auto;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+  .demo button.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line2)}
+  .demo button{flex:0 0 auto;white-space:nowrap;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+  #demoBar:not(.hidden)+.bar{height:56px;padding-top:0}
+  html.prOpen #home .bar{display:none}
   .veil{position:fixed;inset:0;z-index:20;background:rgba(5,8,14,.35);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .38s}
   .veil.show{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
   .veil .panel{transform:translateY(105%);transition:transform .38s cubic-bezier(.32,.72,.24,1.06)}
@@ -362,8 +365,8 @@
 <body>
 
 <section id="home">
+  <div class="hidden" id="demoBar"><div class="demo"><b data-t="demoTag"></b><span><span data-t="demoSample"></span> · <span data-t="unofficial"></span></span><span class="dbtns"><button id="openSetup" data-t="setupOwn"></button><button id="demoExit" class="ghost hidden" data-t="demoExit"></button></span></div></div>
   <div class="bar"><div class="lead" id="homeDay"></div><div class="tools"><button class="pill nav" id="toHistory" data-t="history"></button><span class="toolset"></span></div></div>
-  <div class="wrap hidden" id="demoBar"><div class="demo"><span><b data-t="demoTag"></b> · <span data-t="demoSample"></span> · <span data-t="unofficial"></span></span><span class="dbtns"><button id="openSetup" data-t="setupOwn"></button><button id="demoExit" class="ghost hidden" data-t="demoExit"></button></span></div></div>
   <div class="wrap"><div class="homeMain">
     <div id="pending"></div>
     <div id="ticketArea"></div>
@@ -663,7 +666,7 @@
         seg('setClock', [['24', '24h'], ['12', '12h']], clockMode) + '</div></div>' +
       (SHARE ? '' : routeSeatsHTML(mu)) +
       '<div class="sec">' + t('secDemo') + '</div><div class="grp">' +
-        (DEMO ? '' : '<a class="srow lnk" id="setTryDemo" href="' + esc(DEMO_URL) + '" target="_blank"><div class="l"><b>' + t('tryDemo') + '</b><span>' + esc(t(SHARE ? 'tryDemoSubShare' : 'tryDemoSub')) + '</span></div><span class="chev">›</span></a>') +
+        (DEMO ? '' : '<a class="srow lnk" id="setTryDemo" href="' + esc(DEMO_URL) + '" target="_blank"' + (SHARE ? ' rel="noopener"' : '') + '><div class="l"><b>' + t('tryDemo') + '</b><span>' + esc(t(SHARE ? 'tryDemoSubShare' : 'tryDemoSub')) + '</span></div><span class="chev">›</span></a>') +
         '<button class="srow lnk" id="setOwn" data-act="setOwn"><div class="l"><b>' + t('ownCopy') + '</b><span>' + esc(t(SHARE ? 'ownCopySubShare' : 'ownCopySub')) + '</span></div><span class="chev">›</span></button>' +
         (DEMO ? '<button class="srow lnk" id="setDemoRestart" data-act="demoRestart"><div class="l"><b>' + t('demoRestart') + '</b><span>' + esc(t('demoRestartSub')) + '</span></div><span class="chev">›</span></button>' : '') + '</div>';
   }
@@ -1077,7 +1080,7 @@
   function prSameTrain(a, b) { return !!a && !!b && a.train === b.train && a.dep === b.dep; }
   function prPush() { try { history.pushState({ ttPractice: true }, ''); prDepth++; } catch (e) {} }
   function prOpen(o) {
-    ['buyVeil', 'findVeil', 'ticketVeil'].forEach(function (id) { closeVeil($(id)); });
+    [].slice.call(document.querySelectorAll('.veil.show')).forEach(closeVeil);
     var old = o.old || null, route = o.route || (old ? { from: old.from, to: old.to } : null);
     if (!route) { var h = homeStn(), d = destStn(); route = smartOn() && hmMins(tokyoHM()) >= 14 * 60 ? { from: d, to: h } : { from: h, to: d }; }
     PR = { old: old, route: route, step: 1, trains: null, train: null, car: 1, picks: [], n: old ? Math.max(1, old.seats.length) : partySize() };
@@ -1086,6 +1089,7 @@
     window.scrollTo(0, 0);
     $('practice').classList.remove('hidden');
     document.documentElement.classList.add('prOpen');
+    prInert(true);
     prPos();
     prPush();
     prLoad();
@@ -1095,7 +1099,7 @@
   /* the demo bar stays visible: the practice view starts just below it */
   function prPos() {
     var bar = $('demoBar'), d = bar && bar.querySelector('.demo'), top = 0;
-    if (d && !bar.classList.contains('hidden') && !$('home').classList.contains('hidden') && d.offsetHeight) top = Math.max(0, Math.ceil(d.getBoundingClientRect().bottom + 10));
+    if (d && !bar.classList.contains('hidden') && !$('home').classList.contains('hidden') && d.offsetHeight) top = Math.max(0, Math.ceil(d.getBoundingClientRect().bottom));
     document.documentElement.style.setProperty('--prTop', top + 'px');
     $('practice').classList.toggle('below', top > 0);
   }
@@ -1232,6 +1236,14 @@
     $('practice').classList.add('hidden');
     $('practice').innerHTML = '';
     document.documentElement.classList.remove('prOpen');
+    prInert(false);
+  }
+  /* practice is the only thing interactive while it is open */
+  function prInert(on) {
+    [].slice.call(document.body.children).forEach(function (el) {
+      if (el.id === 'practice' || /^(SCRIPT|STYLE)$/.test(el.tagName)) return;
+      if (on) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); } else { el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
+    });
   }
   window.addEventListener('popstate', function () {
     if (prUnwind) { prUnwind = false; return; }
@@ -1487,6 +1499,7 @@
     if (e.target.id === 'setHome') { if (e.target.value === destStn()) pref('dest', homeStn()); pref('home', e.target.value); renderSettings(); }
     else if (e.target.id === 'setDest') { if (e.target.value === homeStn()) pref('home', destStn()); pref('dest', e.target.value); renderSettings(); }
   });
+  function demoRestart() { prClose(); window.TT_MOCK.reset(); [].slice.call(document.querySelectorAll('.veil.show')).forEach(closeVeil); S = null; selected = 0; start(); go('home'); }
   document.addEventListener('click', function (e) {
     if (e.target.id === 'setupVeil' || e.target.id === 'settingsVeil' || e.target.id === 'ticketVeil' || e.target.id === 'shareVeil' || e.target.id === 'buyVeil' || e.target.id === 'findVeil' || e.target.id === 'refundVeil') { closeVeil(e.target); return; }
     if (pickEnd && !e.target.closest('#findPick,[data-act="pickEnd"]')) closePick();
@@ -1501,17 +1514,17 @@
     if (!SHARE && e.target.closest('#changeBtn') && S && S.home.today[selected]) { e.preventDefault(); openFinder(S.home.today[selected]); return; }
     var fake = e.target.closest('a[href^="#"]');
     if (fake && !api) { e.preventDefault(); setStatus('demoLink', false); return; }
-    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#closeSetup,#closeBuy,#showTicket,#closeTicket,#closeTicketX,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
+    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#demoExit,#closeSetup,#closeBuy,#showTicket,#closeTicket,#closeTicketX,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
     if (!el) return;
     if (el.hasAttribute('data-dismiss')) { dismiss(el.getAttribute('data-dismiss')); renderHome(); return; }
     if (el.hasAttribute('data-chip')) { selected = +el.getAttribute('data-chip'); renderHome(); }
     else if (el.hasAttribute('data-go')) go(el.getAttribute('data-go'));
     else if (el.hasAttribute('data-day')) go('detail', el.getAttribute('data-day'));
     else if (el.id === 'toHistory') go('history');
-    else if (el.id === 'cancelBtn') $('cancelSheet').classList.toggle('hidden');
+    else if (el.id === 'cancelBtn') { if (DEMO) openRefund(); else $('cancelSheet').classList.toggle('hidden'); }
     else if (el.id === 'openSetup') openVeil($('setupVeil'));
-    else if (el.id === 'demoExit') window.close();
-    else if (el.getAttribute('data-act') === 'demoRestart') { window.TT_MOCK.reset(); closeVeil($('settingsVeil')); S = null; selected = 0; start(); go('home'); }
+    else if (el.id === 'demoExit') { window.close(); setTimeout(demoRestart, 300); }
+    else if (el.getAttribute('data-act') === 'demoRestart') demoRestart();
     else if (el.id === 'showTicket') { renderTicket(); openVeil($('ticketVeil')); }
     else if (el.id === 'closeTicket' || el.id === 'closeTicketX') closeVeil($('ticketVeil'));
     else if (el.id === 'shareBtn') { shOpt = { ticket: true, change: true, cancel: false, no: false }; shCopied = false; renderShare(); openVeil($('shareVeil')); }
@@ -1679,6 +1692,8 @@
       var today = ds(0);
       var atM = q.match(/at=(\d\d):(\d\d)/);
       var now = atM ? Date.parse(today + 'T' + atM[1] + ':' + atM[2] + ':00+09:00') : Date.now();
+      /* demo only: the sample timetable is thin overnight, so run as if it were 17:20 */
+      if (DM && !atM) { var tm = (new Date(now + 9 * 3600000)).getUTCHours() * 60 + (new Date(now + 9 * 3600000)).getUTCMinutes(); if (tm < 360 || tm > 1290) now = Date.parse(today + 'T17:20:00+09:00'); }
       var L = { ticket: '#ticket', change: '#change', refundPart: '#part', refundAll: '#all' };
       var mockN = 0;
       function bk(date, dep, arr, train, seats, extra) {
