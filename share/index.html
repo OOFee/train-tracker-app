@@ -236,7 +236,7 @@
   .xbtn{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--dim);cursor:pointer;padding:0;font-size:14px}
   .frt{display:flex;align-items:center;gap:8px;margin:10px 0 14px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:700}
   .frt i{font-style:normal;color:var(--dim2);font-weight:400}
-  .frt button{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--blue2);cursor:pointer;padding:0}
+  .frt #swapRoute{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--blue2);cursor:pointer;padding:0}
   .flist{border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
   /* finder: header, route, footer and button stay put; only the train list scrolls */
   #findVeil .panel{display:flex;flex-direction:column;overflow:hidden;max-height:90vh;max-height:90dvh}
@@ -264,6 +264,19 @@
   .flbl.seats{color:var(--ok)} .flbl.few{color:var(--few)} .flbl.full{color:var(--full)}
   .ffoot{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim2);margin:12px 2px 0}
   .ffoot button{background:none;border:0;color:var(--blue2);font-weight:600;cursor:pointer;padding:4px}
+  #findVeil .panel{position:relative}
+  #findRoute{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+  .stn{font:inherit;font-weight:700;color:inherit;padding:5px 10px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);cursor:pointer}
+  .stn[aria-expanded="true"]{border-color:var(--blue);box-shadow:0 0 0 2px rgba(61,123,255,.35)}
+  .stn:focus-visible,.pick button:focus-visible{outline:2px solid var(--blue2);outline-offset:1px}
+  .pick{position:absolute;left:12px;right:12px;top:138px;z-index:3;background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;max-height:min(300px,60%)}
+  .pick[hidden]{display:none}
+  .pick .ph{display:flex;justify-content:space-between;align-items:baseline;padding:11px 14px;border-bottom:1px solid var(--line);flex:none}
+  .pick .ph span{color:var(--dim2);font-size:12px}
+  .pick .pl{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0}
+  .pick .pl button{display:flex;justify-content:space-between;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--sep);background:none;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
+  .pick .pl button[aria-selected="true"]{color:var(--blue2);font-weight:700}
+  html[data-theme="light"] .pick .pl button[aria-selected="true"]{color:var(--blue)}
   #swapRoute:disabled,#findRefresh:disabled{opacity:.4;cursor:default}
   .fmsg{padding:22px 14px;text-align:center;font-size:13px;color:var(--dim)}
   .ftr.skel .tm,.ftr.skel .fi b,.ftr.skel .sv{background:var(--card2);color:transparent;border-radius:6px;animation:pulse 1.2s infinite ease-in-out}
@@ -330,6 +343,7 @@
   <div class="grab"></div>
   <div class="fh"><h3 data-t="findTitle"></h3><button class="xbtn" id="closeFind" aria-label="Close" data-aria="close">✕</button></div>
   <div class="frt"><span id="findRoute"></span><button id="swapRoute" aria-label="Swap direction" data-aria="swapDir">⇅</button></div>
+  <div class="pick" id="findPick" role="dialog" hidden></div>
   <div class="flist" id="findList"></div>
   <div class="ffoot"><span id="findFoot"></span><button id="findRefresh" data-t="refresh"></button></div>
   <a class="btn btn-p" id="findGo" href="https://www.smooz.jp/Smooz/top.xhtml" target="_blank" rel="noopener"></a>
@@ -410,7 +424,7 @@
       step3: 'Choose selfTest at the top, press Run, then Allow. It asks to read Gmail (read-only) and this one Sheet, and to look up seats on Smooz. If Google says it has not verified the app, tap Advanced, then Go to Train Tracker: it is your own copy.',
       step4: 'Press Deploy, then New deployment, choose Web app, then Deploy. Open the link on your phone and add it to your home screen.',
       buyTitle: 'Buy a ticket', buySub: "Check today's seats first, or go straight to Smooz.", findTrain: 'Find a train', findTrainSub: 'Laviews left today and their seats',
-      goSmooz: 'Go to Smooz', goSmoozSub: 'Open the Smooz site to buy', findTitle: "Today's Laviews", refresh: '↻ Refresh', buyOnSmooz: 'Buy on Smooz',
+      goSmooz: 'Go to Smooz', goSmoozSub: 'Open the Smooz site to buy', findTitle: "Today's Laviews", pickFrom: 'From', pickTo: 'To', pickNote: 'this search only', refresh: '↻ Refresh', buyOnSmooz: 'Buy on Smooz',
       stSeats: 'Seats', stFew: 'Few left', stFull: 'Full', inMin: 'in {n} min', updatedSmooz: 'Updated {t} · from Smooz', findLoading: 'Checking Smooz…',
       noTrains: 'No more Laviews today.', noRoute: 'This route is not on Smooz seat search.', findErr: "Couldn't load trains. Smooz may be busy.", continueSmooz: 'Continue on Smooz', yourTrain: 'Your train', swapDir: 'Swap direction',
       share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', shareCar: 'Car {c} · seats {s}',
@@ -437,7 +451,7 @@
       step3: '上部で selfTest を選び「実行」→「許可」。Gmail（読み取りのみ）、このシート、Smoozの空席照会へのアクセスを求められます。「このアプリは Google で確認されていません」と出たら「詳細」→「Train Tracker に移動」を選んでください（あなた自身のコピーです）。',
       step4: '「デプロイ」→「新しいデプロイ」→「ウェブアプリ」→「デプロイ」。表示されたリンクをスマホで開き、ホーム画面に追加します。',
       buyTitle: 'チケットを購入', buySub: '今日の空席を確認するか、そのままSmoozへ。', findTrain: '列車を探す', findTrainSub: '今日残りのラビューと空席',
-      goSmooz: 'Smoozへ', goSmoozSub: 'Smoozのサイトで購入', findTitle: '今日のラビュー', refresh: '↻ 更新', buyOnSmooz: 'Smoozで購入',
+      goSmooz: 'Smoozへ', goSmoozSub: 'Smoozのサイトで購入', findTitle: '今日のラビュー', pickFrom: '出発', pickTo: '到着', pickNote: 'この検索のみ', refresh: '↻ 更新', buyOnSmooz: 'Smoozで購入',
       stSeats: '空席あり', stFew: '残りわずか', stFull: '満席', inMin: 'あと{n}分', updatedSmooz: '{t}更新 · Smoozより', findLoading: 'Smoozを確認中…',
       noTrains: '今日のラビューはもうありません。', noRoute: 'この区間はSmoozの空席照会に対応していません。', findErr: '列車を読み込めませんでした。Smoozが混み合っている可能性があります。', continueSmooz: 'Smoozで続ける', yourTrain: 'ご乗車の列車', swapDir: '方向を入れ替え',
       share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', shareCar: '{c}号車 · {s}',
@@ -830,8 +844,40 @@
     var k = { seats: 'stSeats', few: 'stFew', full: 'stFull' }[tr.status];
     return k ? t(k) : tr.statusText;
   }
+  var pickEnd = null;
   function renderFindRoute() {
-    $('findRoute').innerHTML = esc(station(findRoute.from)) + ' <i>→</i> ' + esc(station(findRoute.to));
+    function end(k) {
+      var n = esc(station(findRoute[k]));
+      if (findMode && findMode.mine) return '<span>' + n + '</span>';
+      return '<button class="stn" data-act="pickEnd" data-v="' + k + '" aria-haspopup="dialog" aria-expanded="' + (pickEnd === k) + '">' + n + '</button>';
+    }
+    $('findRoute').innerHTML = end('from') + ' <i>→</i> ' + end('to');
+    renderPick();
+  }
+  function renderPick() {
+    var pk = $('findPick');
+    if (!pickEnd) { pk.hidden = true; pk.innerHTML = ''; return; }
+    var cur = findRoute[pickEnd], list = SET_STATIONS.indexOf(cur) < 0 ? SET_STATIONS.concat([cur]) : SET_STATIONS;
+    pk.setAttribute('aria-label', t(pickEnd === 'from' ? 'pickFrom' : 'pickTo'));
+    pk.innerHTML = '<div class="ph"><b>' + esc(t(pickEnd === 'from' ? 'pickFrom' : 'pickTo')) + '</b><span>' + esc(t('pickNote')) + '</span></div><div class="pl" role="listbox">' +
+      list.map(function (s) {
+        return '<button role="option" data-act="pickSt" data-v="' + esc(s) + '" aria-selected="' + (s === cur) + '"><span>' + esc(station(s)) + '</span>' + (s === cur ? '<span>✓</span>' : '') + '</button>';
+      }).join('') + '</div>';
+    pk.hidden = false;
+  }
+  function openPick(k) { pickEnd = pickEnd === k ? null : k; renderFindRoute(); if (pickEnd) { var o = $('findPick').querySelector('[aria-selected="true"]'); if (o) { o.scrollIntoView({ block: 'nearest' }); o.focus(); } } }
+  function closePick(refocus) {
+    if (!pickEnd) return;
+    var k = pickEnd; pickEnd = null; renderFindRoute();
+    if (refocus) { var b = $('findRoute').querySelector('[data-v="' + k + '"]'); if (b) b.focus(); }
+  }
+  function pickStation(s) {
+    var k = pickEnd, o = k === 'from' ? 'to' : 'from';
+    if (s === findRoute[k]) { closePick(true); return; }
+    var n = {}; n[k] = s; n[o] = s === findRoute[o] ? findRoute[k] : findRoute[o];
+    findRoute = { from: n.from, to: n.to };
+    pickEnd = null;
+    loadTrains();
   }
   function findRows(list) {
     var now = hmMins(tokyoHM()), nextDone = false;
@@ -1029,6 +1075,7 @@
   /* ---------- drawers: open/close + swipe down ---------- */
   function openVeil(v) { v.classList.add('show'); }
   function closeVeil(v) {
+    if (v.id === 'findVeil') closePick();
     var p = v.querySelector('.panel');
     if (p) { p.style.transition = ''; p.style.transform = ''; }
     v.classList.remove('show');
@@ -1103,12 +1150,16 @@
     if (v === 'detail') renderDetail(arg);
     window.scrollTo(0, 0);
   }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pickEnd) { e.preventDefault(); closePick(true); }
+  });
   document.addEventListener('change', function (e) {
     if (e.target.id === 'setHome') { if (e.target.value === destStn()) pref('dest', homeStn()); pref('home', e.target.value); renderSettings(); }
     else if (e.target.id === 'setDest') { if (e.target.value === homeStn()) pref('home', destStn()); pref('dest', e.target.value); renderSettings(); }
   });
   document.addEventListener('click', function (e) {
     if (e.target.id === 'setupVeil' || e.target.id === 'settingsVeil' || e.target.id === 'ticketVeil' || e.target.id === 'shareVeil' || e.target.id === 'buyVeil' || e.target.id === 'findVeil') { closeVeil(e.target); return; }
+    if (pickEnd && !e.target.closest('#findPick,[data-act="pickEnd"]')) closePick();
     var buyEl = e.target.closest('#buyLink,#buyAnother');
     if (buyEl) { e.preventDefault(); openVeil($('buyVeil')); return; }
     if (e.target.closest('#goSmooz')) { closeVeil($('buyVeil')); return; }
@@ -1133,7 +1184,9 @@
     else if (el.id === 'closeSetup') closeVeil($('setupVeil'));
     else if (el.id === 'findTrainBtn') openFinder();
     else if (el.id === 'closeFind') closeVeil($('findVeil'));
-    else if (el.id === 'swapRoute') { findRoute = { from: findRoute.to, to: findRoute.from }; loadTrains(); }
+    else if (el.getAttribute('data-act') === 'pickEnd') openPick(el.getAttribute('data-v'));
+    else if (el.getAttribute('data-act') === 'pickSt') pickStation(el.getAttribute('data-v'));
+    else if (el.id === 'swapRoute') { pickEnd = null; findRoute = { from: findRoute.to, to: findRoute.from }; loadTrains(); }
     else if (el.id === 'findRefresh') loadTrains(true);
     else if (el.getAttribute('data-act') === 'setOwn') openVeil($('setupVeil'));
     else if (el.getAttribute('data-act') === 'setSmart') { pref('smart', smartOn() ? '0' : '1'); renderSettings(); }
