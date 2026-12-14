@@ -465,6 +465,23 @@
 (function () {
   'use strict';
   var DEMO_URL = 'https://oofee.github.io/train-tracker-app/demo/';
+  var APP_URL = DEMO_URL.replace(/demo\/$/, '');
+  /* Exit: close the demo tab if we can; otherwise go back where the demo was opened from (your app, or the shared ticket); a visitor who opened the link directly starts the demo again */
+  /* the shared ticket page remembers itself, so Exit in the demo can come back to it */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('#setTryDemo') : null;
+    if (a && SHARE) { try { localStorage.setItem('tt.demoBack', location.href); } catch (x) {} }
+  }, true);
+  function demoExit() {
+    var from = (location.search.match(/[?&]from=(app|share)/) || [])[1], back = null;
+    try { back = localStorage.getItem('tt.demoBack'); } catch (e) {}
+    try { window.close(); } catch (e) {}
+    setTimeout(function () {
+      if (from === 'app') { location.href = APP_URL; return; }
+      if (from === 'share' && back && back.indexOf(APP_URL + 'share/') === 0) { location.href = back; return; }
+      demoRestart();
+    }, 300);
+  }
   var SHARE_BASE = 'https://oofee.github.io/train-tracker-app/share/#';
   var shareRaw = (window.TT_SHARE_TEST ? location.hash.length > 1 : (location.hostname === 'oofee.github.io' && /\/share\/(index\.html)?$/.test(location.pathname))) ? location.hash.slice(1) : null;
   var SHARE = shareRaw !== null || (!!window.TT_SHARE_TEST && location.hash.length > 1);
@@ -672,7 +689,7 @@
         seg('setClock', [['24', '24h'], ['12', '12h']], clockMode) + '</div></div>' +
       (SHARE ? '' : routeSeatsHTML(mu)) +
       '<div class="sec">' + t('secDemo') + '</div><div class="grp">' +
-        (DEMO ? '' : '<a class="srow lnk" id="setTryDemo" href="' + esc(DEMO_URL) + '" target="_blank"' + (SHARE ? ' rel="noopener"' : '') + '><div class="l"><b>' + t('tryDemo') + '</b><span>' + esc(t(SHARE ? 'tryDemoSubShare' : 'tryDemoSub')) + '</span></div><span class="chev">›</span></a>') +
+        (DEMO ? '' : '<a class="srow lnk" id="setTryDemo" href="' + esc(DEMO_URL + '?from=' + (SHARE ? 'share' : 'app')) + '" target="_blank"' + (SHARE ? ' rel="noopener"' : '') + '><div class="l"><b>' + t('tryDemo') + '</b><span>' + esc(t(SHARE ? 'tryDemoSubShare' : 'tryDemoSub')) + '</span></div><span class="chev">›</span></a>') +
         '<button class="srow lnk" id="setOwn" data-act="setOwn"><div class="l"><b>' + t('ownCopy') + '</b><span>' + esc(t(SHARE ? 'ownCopySubShare' : 'ownCopySub')) + '</span></div><span class="chev">›</span></button>' +
         (DEMO ? '<button class="srow lnk" id="setDemoRestart" data-act="demoRestart"><div class="l"><b>' + t('demoRestart') + '</b><span>' + esc(t('demoRestartSub')) + '</span></div><span class="chev">›</span></button>' : '') + '</div>';
   }
@@ -1495,7 +1512,7 @@
     else if (el.id === 'toHistory') go('history');
     else if (el.id === 'cancelBtn') { if (DEMO) openRefund(); else $('cancelSheet').classList.toggle('hidden'); }
     else if (el.id === 'openSetup') openVeil($('setupVeil'));
-    else if (el.id === 'demoExit') { window.close(); setTimeout(demoRestart, 300); }
+    else if (el.id === 'demoExit') demoExit();
     else if (el.getAttribute('data-act') === 'demoRestart') demoRestart();
     else if (el.id === 'showTicket') { renderTicket(); openVeil($('ticketVeil')); }
     else if (el.id === 'closeTicket' || el.id === 'closeTicketX') closeVeil($('ticketVeil'));
@@ -1562,7 +1579,7 @@
     $('buyVeil').querySelector('.sub').setAttribute('data-t', 'buySubDemo');
     $('findGo').setAttribute('href', '#'); $('findGo').removeAttribute('target'); $('findGo').removeAttribute('rel');
     $('demoBar').classList.remove('hidden');
-    if (window.opener) $('demoExit').classList.remove('hidden');
+    $('demoExit').classList.remove('hidden'); /* Exit is always there */
   }
   function call(fn, ok, fail, args) {
     if (api) { var r = api.withSuccessHandler(ok).withFailureHandler(fail); r[fn].apply(r, args || []); }
