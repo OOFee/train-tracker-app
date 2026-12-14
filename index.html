@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Train Tracker</title>
+<meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6fa" media="(prefers-color-scheme: light)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trains">
+<style>
+  :root{--bg:#0b0f17;--dim:#8592a8}
+  @media (prefers-color-scheme: light){:root{--bg:#f4f6fa;--dim:#5d6b80}}
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:var(--bg)}
+  #off{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:24px;
+    color:var(--dim);font:15px/1.5 -apple-system,"Hiragino Sans",system-ui,sans-serif}
+  body.offline #off{display:flex} body.offline iframe{display:none}
+</style>
+</head>
+<body>
+<iframe id="app" title="Train Tracker" allow="clipboard-write"></iframe>
+<div id="off">No connection.<br>Train Tracker opens again when you are back online.</div>
+<script>
+  var APP = 'https:' + '//script.google.com/a/macros/gmail.com/s/AKfycbzGeUoxLsrT5IM8BIcJX-bwr8n8iS8eK-BuJHFsf0P7oq7sGUek4I2BroLiXO2zFgCb/exec?authuser=0';
+  function show() {
+    document.body.classList.toggle('offline', !navigator.onLine);
+    var f = document.getElementById('app');
+    if (navigator.onLine && !f.src) f.src = APP;
+  }
+  addEventListener('online', show); addEventListener('offline', show); show();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
