@@ -305,7 +305,7 @@
   <div id="ticketCard"></div>
   <div id="ticketOpen"></div>
   <div class="row2"><button class="btn btn-s" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="share"></span></button><button class="btn btn-s" id="closeTicket" data-t="close"></button></div>
-  <div class="hint" data-t="staffHint"></div>
+  <div class="hint" id="staffHint" data-t="staffHint"></div>
 </div></div>
 
 <div class="veil" id="buyVeil"><div class="panel" role="dialog" aria-modal="true">
@@ -355,7 +355,7 @@
 (function () {
   'use strict';
   var SHARE_BASE = 'https://oofee.github.io/train-tracker-app/share/#';
-  var shareRaw = (window.TT_SHARE_TEST ? location.hash.length > 1 : (location.hostname === 'oofee.github.io' && /\/share\/?$/.test(location.pathname))) ? location.hash.slice(1) : null;
+  var shareRaw = (window.TT_SHARE_TEST ? location.hash.length > 1 : (location.hostname === 'oofee.github.io' && /\/share\/(index\.html)?$/.test(location.pathname))) ? location.hash.slice(1) : null;
   var SHARE = shareRaw !== null || (!!window.TT_SHARE_TEST && location.hash.length > 1);
   var S = null, selected = 0, clockOffset = 0, view = 'home', detailDate = null, lastStatus = ['', false];
 
@@ -402,7 +402,7 @@
       stSeats: 'Seats', stFew: 'Few left', stFull: 'Full', inMin: 'in {n} min', updatedSmooz: 'Updated {t} · from Smooz', findLoading: 'Checking Smooz…',
       noTrains: 'No more Laviews today.', noRoute: 'This route is not on Smooz seat search.', findErr: "Couldn't load trains. Smooz may be busy.", continueSmooz: 'Continue on Smooz', yourTrain: 'Your train', swapDir: 'Swap direction',
       share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', shareCar: 'Car {c} · seats {s}',
-      makeCopy: 'Make a copy', close: 'Close', setupNote: 'Works with tickets bought on Smooz with your Gmail address. Nobody else can open your copy.', switchLang: 'Switch to Japanese', switchTheme: 'Switch light or dark', settings: 'Settings', secLang: 'LANGUAGE', language: 'Language', secClock: 'CLOCK', timeFormat: 'Time format', timeFormatSub: '17:30 or 5:30 pm', secRoute: 'MY ROUTE', homeStation: 'Home station', destination: 'Destination', smartDir: 'Smart direction', smartDirSub: 'Before 14:00 home → destination, after that the way back', mostUsed: 'Most used: {a} → {b}', reset: 'Reset', secSeats: 'SEATS', partySize: 'Party size', partySub: '"Few left" trains warn you when you need 2 or more', less: 'Fewer', more: 'More', fewParty: 'Few left, may not fit {n}', updating: 'Updating…', updateFail: "Couldn't update · {t}"
+      makeCopy: 'Make a copy', close: 'Close', setupNote: 'Works with tickets bought on Smooz with your Gmail address. Nobody else can open your copy.', switchTheme: 'Switch light or dark', settings: 'Settings', secLang: 'LANGUAGE', language: 'Language', secClock: 'CLOCK', timeFormat: 'Time format', timeFormatSub: '17:30 or 5:30 pm', secRoute: 'MY ROUTE', homeStation: 'Home station', destination: 'Destination', smartDir: 'Smart direction', smartDirSub: 'Before {t} home → destination, after that the way back', mostUsed: 'Most used: {a} → {b}', reset: 'Reset', secSeats: 'SEATS', partySize: 'Party size', partySub: '"Few left" trains warn you when you need 2 or more', less: 'Fewer', more: 'More', fewParty: 'Few left, may not fit {n}', updating: 'Updating…', updateFail: "Couldn't update · {t}"
     },
     ja: {
       history: '履歴', backToday: '‹ 今日', backHistory: '‹ 履歴', showTicket: 'チケットを表示', change: '乗車変更', cancel: '払い戻し',
@@ -429,7 +429,7 @@
       stSeats: '空席あり', stFew: '残りわずか', stFull: '満席', inMin: 'あと{n}分', updatedSmooz: '{t}更新 · Smoozより', findLoading: 'Smoozを確認中…',
       noTrains: '今日のラビューはもうありません。', noRoute: 'この区間はSmoozの空席照会に対応していません。', findErr: '列車を読み込めませんでした。Smoozが混み合っている可能性があります。', continueSmooz: 'Smoozで続ける', yourTrain: 'ご乗車の列車', swapDir: '方向を入れ替え',
       share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', shareCar: '{c}号車 · {s}',
-      makeCopy: 'コピーを作成', close: '閉じる', setupNote: 'あなたのGmailアドレスでSmoozで購入したチケットに対応しています。あなたのコピーは他の人には開けません。', switchLang: 'Switch to English', switchTheme: 'ライト/ダーク切り替え', settings: '設定', secLang: '言語', language: '言語', secClock: '時計', timeFormat: '時刻の表示', timeFormatSub: '17:30 または 午後5:30', secRoute: 'よく使う区間', homeStation: '自宅の駅', destination: '行き先', smartDir: '自動で向きを切り替え', smartDirSub: '14:00まで 自宅→行き先、それ以降は帰り', mostUsed: '一番多い区間: {a} → {b}', reset: 'リセット', secSeats: '座席', partySize: '人数', partySub: '「残りわずか」の列車は2人以上のとき知らせます', less: '減らす', more: '増やす', fewParty: '残りわずか（{n}名は難しいかも）', updating: '更新中…', updateFail: '更新できませんでした · {t}'
+      makeCopy: 'コピーを作成', close: '閉じる', setupNote: 'あなたのGmailアドレスでSmoozで購入したチケットに対応しています。あなたのコピーは他の人には開けません。', switchTheme: 'ライト/ダーク切り替え', settings: '設定', secLang: '言語', language: '言語', secClock: '時計', timeFormat: '時刻の表示', timeFormatSub: '17:30 または 午後5:30', secRoute: 'よく使う区間', homeStation: '自宅の駅', destination: '行き先', smartDir: '自動で向きを切り替え', smartDirSub: '{t}まで 自宅→行き先、それ以降は帰り', mostUsed: '一番多い区間: {a} → {b}', reset: 'リセット', secSeats: '座席', partySize: '人数', partySub: '「残りわずか」の列車は2人以上のとき知らせます', less: '減らす', more: '増やす', fewParty: '残りわずか（{n}名は難しいかも）', updating: '更新中…', updateFail: '更新できませんでした · {t}'
     }
   };
   function t(key, vars) {
@@ -545,7 +545,7 @@
       '<div class="sec">' + t('secRoute') + '</div><div class="grp">' +
         '<div class="srow"><div class="l"><b>' + t('homeStation') + '</b></div>' + stationSelect('setHome', homeStn()) + '</div>' +
         '<div class="srow"><div class="l"><b>' + t('destination') + '</b></div>' + stationSelect('setDest', destStn()) + '</div>' +
-        '<div class="srow"><div class="l"><b>' + t('smartDir') + '</b><span>' + esc(t('smartDirSub')) + '</span></div><button class="tog" id="setSmart" data-act="setSmart" role="switch" aria-pressed="' + smartOn() + '" aria-label="' + esc(t('smartDir')) + '"></button></div>' +
+        '<div class="srow"><div class="l"><b>' + t('smartDir') + '</b><span>' + esc(t('smartDirSub', { t: hm('14:00') })) + '</span></div><button class="tog" id="setSmart" data-act="setSmart" role="switch" aria-pressed="' + smartOn() + '" aria-label="' + esc(t('smartDir')) + '"></button></div>' +
         '<div class="srow"><div class="l"><span>' + esc(t('mostUsed', { a: station(mu.from), b: station(mu.to) })) + '</span></div><button class="reset" id="setReset" data-act="setReset">' + t('reset') + '</button></div></div>' +
       '<div class="sec">' + t('secSeats') + '</div><div class="grp"><div class="srow"><div class="l"><b>' + t('partySize') + '</b><span>' + esc(t('partySub')) + '</span></div>' +
         '<div class="step"><button id="setPartyDown" data-act="setParty" data-v="-1" aria-label="' + esc(t('less')) + '">−</button><b id="setParty">' + partySize() + '</b><button id="setPartyUp" data-act="setParty" data-v="1" aria-label="' + esc(t('more')) + '">+</button></div></div></div>';
@@ -775,8 +775,9 @@
         return '<div class="tkBig"><div><small>' + t('tkCar') + '</small><div class="tkCar">' + esc(c) + '</div></div>' +
           '<div><small>' + t('tkSeats') + '</small><div class="tkSeats">' + m[c].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div></div></div>';
       }).join('') +
-      '<div class="tkMeta"><span>' + (bought ? esc(t('bought', { t: clock(bought.at) })) : '') + '</span><span>' + t('savedEmail') + '</span></div></div>';
+      '<div class="tkMeta"><span>' + (bought ? esc(t('bought', { t: clock(bought.at) })) : '') + '</span><span>' + (SHARE ? '' : t('savedEmail')) + '</span></div></div>';
     $('ticketOpen').innerHTML = linkBtn('btn-p', b.links.ticket, t('openFull'));
+    $('staffHint').classList.toggle('hidden', SHARE && !b.links.ticket);
   }
 
   /* ---------- train finder ---------- */
@@ -828,7 +829,10 @@
   function savedFind() {
     try {
       var o = JSON.parse(pref(findKey()) || 'null');
-      return o && S && o.date === S.today && o.trains && o.trains.length ? o : null;
+      if (!(o && S && o.date === S.today && o.trains)) return null;
+      var now = hmMins(tokyoHM());
+      var left = o.trains.filter(function (tr) { return hmMins(tr.dep) >= now; });
+      return left.length ? { date: o.date, at: o.at, trains: left } : null;
     } catch (e) { return null; }
   }
   function loadTrains(force) {
@@ -850,6 +854,11 @@
       if (req !== findReq) return;
       $('swapRoute').disabled = $('findRefresh').disabled = false;
       var r = JSON.parse(json);
+      if (r.error && saved && r.error !== 'Unknown station') {
+        lastFind = { at: saved.at, trains: saved.trains, saved: true, failAt: nowMs() };
+        renderFindResult();
+        return;
+      }
       lastFind = r.error ? { err: true, noRoute: r.error === 'Unknown station' } : { at: r.at, trains: r.trains };
       if (!r.error) pref(key, JSON.stringify({ date: S.today, at: r.at, trains: r.trains }));
       renderFindResult();
@@ -949,24 +958,37 @@
       navigator.share({ text: txt }).then(null, function (err) { if (!err || err.name !== 'AbortError') copyText(txt, copied); });
     } else copyText(txt, copied);
   }
+  function okLink(v) {
+    if (window.TT_SHARE_TEST && v.charAt(0) === '#') return true;
+    try { return new URL(v).origin === 'https://www.smooz.jp'; } catch (e) { return false; }
+  }
   function parseShare(raw) {
     try {
       var d = JSON.parse(unb64u(raw));
       var ok = d && d.v === 1 && /^\d{4}-\d\d-\d\d$/.test(d.date) && /^\d\d:\d\d$/.test(d.dep) && /^\d\d:\d\d$/.test(d.arr) &&
         typeof d.train === 'string' && typeof d.from === 'string' && typeof d.to === 'string' && d.seats instanceof Array && d.seats.length && d.seats.length <= 16;
       if (!ok) return null;
+      var dt = new Date(d.date + 'T00:00:00Z');
+      if (isNaN(dt.getTime()) || dt.toISOString().slice(0, 10) !== d.date) return null;
       var links = {};
       ['ticket', 'change', 'refundAll', 'refundPart'].forEach(function (k) {
         var v = d.links && d.links[k];
-        if (typeof v === 'string' && v.length < 2000 && /^(https?:\/\/|#)/i.test(v)) links[k] = v;
+        if (typeof v === 'string' && v.length < 2000 && okLink(v)) links[k] = v;
       });
-      var seats = d.seats.map(function (x) { return { car: String(x && x.car).slice(0, 4), seat: String(x && x.seat).slice(0, 6) }; });
+      var seats = [];
+      d.seats.forEach(function (x) {
+        if (!x || typeof x !== 'object') return;
+        var okv = function (v) { return (typeof v === 'string' && v) || typeof v === 'number'; };
+        if (okv(x.car) && okv(x.seat)) seats.push({ car: String(x.car).slice(0, 4), seat: String(x.seat).slice(0, 6) });
+      });
+      if (!seats.length) return null;
       return { no: typeof d.no === 'string' ? d.no.slice(0, 40) : '', date: d.date, train: d.train.slice(0, 40), from: d.from.slice(0, 20), dep: d.dep, to: d.to.slice(0, 20), arr: d.arr,
         adults: Math.max(1, Math.min(9, +d.adults || 1)), children: Math.max(0, Math.min(9, +d.children || 0)), total: Math.max(0, +d.total || 0),
         payment: '', seats: seats, links: links, status: 'BOOKED', refunded: 0, changed: false, timeline: [] };
     } catch (e) { return null; }
   }
   function startShare() {
+    window.addEventListener('hashchange', function () { location.reload(); });
     ['home', 'history', 'detail'].forEach(function (id) { $(id).classList.add('hidden'); });
     var b = shareRaw === null ? null : parseShare(shareRaw);
     renderStatic();
@@ -988,7 +1010,7 @@
     var d = null;
     document.addEventListener('pointerdown', function (e) {
       var p = e.target.closest ? e.target.closest('.veil .panel') : null;
-      if (!p || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (d || !p || (e.pointerType === 'mouse' && e.button !== 0)) return;
       d = { p: p, y0: e.clientY, t0: e.timeStamp, id: e.pointerId, on: false, dy: 0, v: 0, ly: e.clientY, lt: e.timeStamp };
     });
     document.addEventListener('pointermove', function (e) {
@@ -998,7 +1020,7 @@
         if (Math.abs(dy) < 6) return;
         if (dy < 0 || d.p.scrollTop > 0) { d = null; return; }
         d.on = true;
-        d.p.style.transition = 'none';
+        d.p.style.transition = 'none'; d.p.style.userSelect = 'none'; d.p.style.webkitUserSelect = 'none';
         try { d.p.setPointerCapture(e.pointerId); } catch (x) {}
       }
       e.preventDefault();
@@ -1011,6 +1033,7 @@
     function end(e) {
       if (!d || e.pointerId !== d.id) return;
       var x = d; d = null;
+      x.p.style.userSelect = ''; x.p.style.webkitUserSelect = '';
       if (!x.on) return;
       var swallow = function (ev) { ev.stopPropagation(); ev.preventDefault(); };
       document.addEventListener('click', swallow, true);
@@ -1023,7 +1046,7 @@
     document.addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
     document.addEventListener('touchmove', function (e) {
       var p = e.target.closest ? e.target.closest('.veil .panel') : null;
-      if (p && p.scrollTop <= 0 && e.touches[0].clientY > ty && e.cancelable) e.preventDefault();
+      if (e.touches.length === 1 && p && p.scrollTop <= 0 && e.touches[0].clientY - ty > 6 && e.cancelable) e.preventDefault();
     }, { passive: false });
     document.addEventListener('pointerup', end);
     document.addEventListener('pointercancel', end);
@@ -1049,8 +1072,8 @@
     window.scrollTo(0, 0);
   }
   document.addEventListener('change', function (e) {
-    if (e.target.id === 'setHome') { pref('home', e.target.value); renderSettings(); }
-    else if (e.target.id === 'setDest') { pref('dest', e.target.value); renderSettings(); }
+    if (e.target.id === 'setHome') { if (e.target.value === destStn()) pref('dest', homeStn()); pref('home', e.target.value); renderSettings(); }
+    else if (e.target.id === 'setDest') { if (e.target.value === homeStn()) pref('home', destStn()); pref('dest', e.target.value); renderSettings(); }
   });
   document.addEventListener('click', function (e) {
     if (e.target.id === 'setupVeil' || e.target.id === 'settingsVeil' || e.target.id === 'ticketVeil' || e.target.id === 'shareVeil' || e.target.id === 'buyVeil' || e.target.id === 'findVeil') { closeVeil(e.target); return; }
@@ -1203,7 +1226,8 @@
         sync: function (ok) { setTimeout(function () { ok(fresh()); }, 400); },
         findTrains: function (ok, fail, args) {
           setTimeout(function () {
-            if (/finderr/.test(q)) { fail(new Error('mock')); return; }
+            if (/finderr2/.test(q) && localStorage.getItem('tt.find.' + args[0] + '|' + args[1])) { ok(JSON.stringify({ at: now, trains: [], error: 'Smooz busy' })); return; }
+            if (/finderr(?!2)/.test(q)) { fail(new Error('mock')); return; }
             var back = args[0] === '入間市';
             var base = Math.ceil((now + 9 * 3600000) % 86400000 / 1800000) * 30;
             var st = ['few', 'seats', 'full', 'few', 'seats', 'seats'], txt = { seats: '空席あり', few: '残席わずか', full: '満席' };
