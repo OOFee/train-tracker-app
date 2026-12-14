@@ -16,7 +16,7 @@
   html[data-theme="light"]{
     --bg:#f4f6fa;--bar:rgba(255,255,255,.9);--card:#fff;--card2:#fff;--line:#e2e7ef;--line2:#d6dde8;--sep:#e8ecf2;
     --text:#0f1726;--dim:#5d6b80;--dim2:#7a879a;--car:#e9eef5;--carT:#8a97aa;--pinBg:#0f1726;--pinT:#fff;--track:#dbe2ec;
-    --red:#e04555;--redLine:#f3c5ca;--tagBg:#fde8ea;--tagXBg:#e3ecff;--tagXT:#2a5bd0;
+    --blue2:#2f6bef;--red:#e04555;--redLine:#f3c5ca;--tagBg:#fde8ea;--tagXBg:#e3ecff;--tagXT:#2a5bd0;
     --pendBg:linear-gradient(135deg,#fff4e0,#ffecc8);--pendLine:#e8b45a;--pendLbl:#a06a00;--pendS:#7a5a20;--amber:#f3b13d;--ok:#12935a;--few:#c98500;--full:#d23646;
     --offCar:#fde8ea;--offLine:#f0b3ba;--offT:#c0303f;--chipOn:#fff;--chipOnT:#5d6b80;
     color-scheme:light;
@@ -27,13 +27,21 @@
   button{font:inherit;color:inherit}
   .hidden{display:none !important}
 
-  .bar{position:sticky;top:0;z-index:5;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;gap:8px;background:var(--bar);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .bar{position:sticky;top:0;z-index:5;height:calc(56px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(16px, calc(50% - 212px)) 0;display:flex;align-items:center;gap:8px;background:var(--bar);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   .bar .lead{flex:1;min-width:0;font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar .back{flex:1;min-width:0;text-align:left;background:none;border:0;padding:6px 0;color:var(--blue);font-size:15px;cursor:pointer;white-space:nowrap}
-  .bar .title{flex:0 1 auto;font-size:16px;font-weight:700;white-space:nowrap}
-  .bar .tools{flex:1;display:flex;gap:8px;justify-content:flex-end;align-items:center}
-  .pill{font-size:13px;padding:7px 13px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);cursor:pointer;white-space:nowrap}
-  .ico{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;overflow:hidden}
+  .bar .tools{flex:0 0 auto;display:flex;gap:8px;justify-content:flex-end;align-items:center}
+  .pill{position:relative;font-size:13px;padding:7px 13px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);cursor:pointer;white-space:nowrap}
+  /* the History / Today pill: one width so it sits in exactly the same spot on every screen */
+  .pill.nav{min-width:80px;text-align:center}
+  .ico{position:relative;width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  /* bigger tap area than the drawn control (at least 40 px) */
+  .pill::after,.ico::after,.xbtn::after,.stn::after,#swapRoute::after,.reset::after,.ffoot button::after,.demo button::after,.seg button::after,.step button::after{content:"";position:absolute;inset:-4px}
+  .seg button,.step button,.reset,.ffoot button,.demo button,.stn{position:relative}
+  .seg button::after,.step button::after{inset:-7px 0}
+  .reset::after,.ffoot button::after{inset:-10px -8px}
+  .tog::before{content:"";position:absolute;inset:-8px -2px}
+  .btn:focus-visible,.pill:focus-visible,.ico:focus-visible,.xbtn:focus-visible,.opt:focus-visible,.chip:focus-visible,.trip:focus-visible,.ftr:focus-visible,.srow.lnk:focus-visible,.seg button:focus-visible,.tog:focus-visible,.step button:focus-visible,.reset:focus-visible,.more:focus-visible,.prSeat:focus-visible,.prCars button:focus-visible,.demo button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+  .srow.lnk:focus-visible{outline-offset:-2px}
   .ico svg{width:17px;height:17px}
 
   .wrap{max-width:460px;margin:0 auto;padding:0 18px}
@@ -85,15 +93,17 @@
   .btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px;border-radius:14px;border:0;font-weight:600;font-size:15px;cursor:pointer;text-align:center}
   .btn-p{background:var(--blue);color:#fff;margin-top:20px}
   .row2{display:flex;gap:8px;margin-top:8px}
+  .row2 #changeBtn{flex:1.6 1 0}
+  .row2 .btn-d{flex:1 1 0}
   .closed{margin-top:10px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:13px;text-align:center}
   .btn-s{background:var(--card2);color:var(--text);border:1px solid var(--line2);font-size:14px}
   .btn-d{background:transparent;color:var(--red);border:1px solid var(--redLine);font-size:14px}
   .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
-  .more{display:block;text-align:center;font-size:13px;color:var(--dim);margin-top:16px;padding:6px}
+  .more{display:block;text-align:center;font-size:13px;color:var(--dim);margin-top:10px;padding:12px 6px}
   .more:hover{color:var(--blue)}
   .demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--card);border:1px dashed var(--line2);font-size:12px;color:var(--dim)}
   .demo b{color:var(--text);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-  .demo>span:first-child{flex:1 1 200px;min-width:0}
+  .demo>span:first-child{flex:1 1 200px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
   .demo .dbtns{display:flex;gap:6px;flex:0 0 auto}
   .demo button.ghost{background:transparent;color:var(--dim);border:1px solid var(--line2)}
   .demo button{flex:0 0 auto;font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:0;background:var(--blue);color:#fff;cursor:pointer}
@@ -106,6 +116,7 @@
   .panel{width:100%;max-width:460px;background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
   .panel h3{margin:0 0 4px;font-size:19px}
   .panel .sub{margin:0 0 14px;font-size:13px;color:var(--dim)}
+  .panel .fh + .sub{margin-top:4px}
   .panel ol{margin:0;padding:0;list-style:none;counter-reset:s}
   .panel li{counter-increment:s;display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--sep);font-size:14px;line-height:1.45}
   .panel li::before{content:counter(s);flex:0 0 24px;height:24px;border-radius:50%;background:var(--tagXBg);color:var(--tagXT);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -167,7 +178,7 @@
   .pend .t{font-size:16px;font-weight:700;margin:4px 0 2px}
   .pend .s{font-size:12px;color:var(--pendS)}
   .pend .btn{background:var(--amber);color:#1b1206;margin-top:12px}
-  .pend .pendX{display:block;width:100%;margin-top:6px;padding:10px;background:none;border:0;color:var(--pendS);font:inherit;font-size:13px;cursor:pointer}
+  .pend .pendX{display:block;width:100%;margin-top:4px;padding:12px 10px;background:none;border:0;color:var(--pendS);font:inherit;font-size:13px;cursor:pointer}
   .chip.pc b{color:var(--pendLbl)}
   .chip.pc{border-color:var(--pendLine)}
   .chip.pc.on{background:var(--pendBg);box-shadow:0 0 0 1px var(--amber) inset;border-color:var(--amber);color:var(--pendS)}
@@ -236,10 +247,10 @@
   .opt.alt .oi{background:var(--card2);border:1px solid var(--line2)}
   .fh{display:flex;align-items:center;gap:10px}
   .fh h3{flex:1;margin:0}
-  .xbtn{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--dim);cursor:pointer;padding:0;font-size:14px}
+  .xbtn{position:relative;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--dim);cursor:pointer;padding:0;font-size:14px}
   .frt{display:flex;align-items:center;gap:8px;margin:10px 0 14px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:700}
   .frt i{font-style:normal;color:var(--dim2);font-weight:400}
-  .frt #swapRoute{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--blue2);cursor:pointer;padding:0}
+  .frt #swapRoute{position:relative;flex:0 0 32px;margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);color:var(--blue2);cursor:pointer;padding:0}
   .flist{border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
   /* finder: header, route, footer and button stay put; only the train list scrolls */
   #findVeil .panel{display:flex;flex-direction:column;overflow:hidden;max-height:90vh;max-height:90dvh}
@@ -269,17 +280,16 @@
   .ffoot button{background:none;border:0;color:var(--blue2);font-weight:600;cursor:pointer;padding:4px}
   #findVeil .panel{position:relative}
   #findRoute{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
-  .stn{font:inherit;font-weight:700;color:inherit;padding:5px 10px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);cursor:pointer}
+  .stn{font:inherit;font-weight:700;color:inherit;padding:7px 11px;border-radius:9px;background:var(--card2);border:1px solid var(--line2);cursor:pointer}
   .stn[aria-expanded="true"]{border-color:var(--blue);box-shadow:0 0 0 2px rgba(61,123,255,.35)}
   .stn:focus-visible,.pick button:focus-visible{outline:2px solid var(--blue2);outline-offset:1px}
-  .pick{position:absolute;left:12px;right:12px;top:138px;z-index:3;background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;max-height:min(300px,60%)}
+  .pick{position:absolute;left:12px;right:12px;top:0;z-index:3;background:var(--card);border:1px solid var(--line2);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;display:flex;flex-direction:column;max-height:min(300px,60%)}
   .pick[hidden]{display:none}
   .pick .ph{display:flex;justify-content:space-between;align-items:baseline;padding:11px 14px;border-bottom:1px solid var(--line);flex:none}
   .pick .ph span{color:var(--dim2);font-size:12px}
   .pick .pl{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0}
   .pick .pl button{display:flex;justify-content:space-between;width:100%;padding:11px 14px;border:0;border-bottom:1px solid var(--sep);background:none;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer}
-  .pick .pl button[aria-selected="true"]{color:var(--blue2);font-weight:700}
-  html[data-theme="light"] .pick .pl button[aria-selected="true"]{color:var(--blue)}
+  .pick .pl button[aria-current="true"]{color:var(--blue2);font-weight:700}
   #swapRoute:disabled,#findRefresh:disabled{opacity:.4;cursor:default}
   .fmsg{padding:22px 14px;text-align:center;font-size:13px;color:var(--dim)}
   .ftr.skel .tm,.ftr.skel .fi b,.ftr.skel .sv{background:var(--card2);color:transparent;border-radius:6px;animation:pulse 1.2s infinite ease-in-out}
@@ -312,12 +322,12 @@
   button.ftr[aria-pressed="true"]{background:rgba(61,123,255,.12);box-shadow:inset 3px 0 0 var(--blue)}
   button.ftr:disabled{opacity:.4;cursor:default}
   .prCars{display:flex;gap:4px;margin-bottom:12px}
-  .prCars button{flex:1;min-width:0;padding:8px 0;border-radius:9px;background:var(--card2);border:1px solid var(--line2);font-size:13px;color:var(--dim);cursor:pointer}
+  .prCars button{flex:1;min-width:0;padding:11px 0;border-radius:9px;background:var(--card2);border:1px solid var(--line2);font-size:13px;color:var(--dim);cursor:pointer}
   .prCars button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
   .prMap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 0;display:flex;flex-direction:column;align-items:center}
   .prSr{display:flex;align-items:center;gap:6px;margin:3px 0}
   .prSr em{font-style:normal;width:20px;font-size:11px;color:var(--dim2);text-align:right;margin-right:4px}
-  .prSeat{width:42px;height:32px;border-radius:8px;background:var(--card2);border:1px solid var(--line2);font-size:11px;color:var(--dim);cursor:pointer;padding:0}
+  .prSeat{width:42px;height:40px;border-radius:8px;background:var(--card2);border:1px solid var(--line2);font-size:11px;color:var(--dim);cursor:pointer;padding:0}
   .prSeat:disabled{background:repeating-linear-gradient(45deg,var(--line2) 0 4px,var(--card2) 4px 8px);color:transparent;cursor:default}
   .prSeat[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
   .prAisle{width:18px}
@@ -348,7 +358,7 @@
 <body>
 
 <section id="home">
-  <div class="bar"><div class="lead" id="homeDay"></div><div class="tools"><button class="pill" id="toHistory"></button><span class="toolset"></span></div></div>
+  <div class="bar"><div class="lead" id="homeDay"></div><div class="tools"><button class="pill nav" id="toHistory" data-t="history"></button><span class="toolset"></span></div></div>
   <div class="wrap hidden" id="demoBar"><div class="demo"><span><b data-t="demoTag"></b> · <span data-t="demoSample"></span> · <span data-t="unofficial"></span></span><span class="dbtns"><button id="openSetup" data-t="setupOwn"></button><button id="demoExit" class="ghost hidden" data-t="demoExit"></button></span></div></div>
   <div class="wrap"><div class="homeMain">
     <div id="pending"></div>
@@ -365,12 +375,12 @@
 </section>
 
 <section id="history" class="hidden">
-  <div class="bar"><button class="back" data-go="home" data-t="backToday"></button><div class="title" data-t="history"></div><div class="tools"><span class="toolset"></span></div></div>
+  <div class="bar"><div class="lead" data-t="history"></div><div class="tools"><button class="pill nav" id="toToday" data-go="home" data-t="today"></button><span class="toolset"></span></div></div>
   <div class="wrap page" id="historyBody"></div>
 </section>
 
 <section id="detail" class="hidden">
-  <div class="bar"><button class="back" data-go="history" data-t="backHistory"></button><div class="title" id="detailTitle"></div><div class="tools"><span class="toolset"></span></div></div>
+  <div class="bar"><div class="lead" id="detailTitle"></div><div class="tools"><button class="pill nav" id="toHistoryBack" data-go="history" data-t="history"></button><span class="toolset"></span></div></div>
   <div class="wrap page" id="detailBody"></div>
 </section>
 
@@ -396,7 +406,7 @@
 
 <div class="veil" id="buyVeil"><div class="panel" role="dialog" aria-modal="true">
   <div class="grab"></div>
-  <h3 data-t="buyTitle"></h3>
+  <div class="fh"><h3 data-t="buyTitle"></h3><button class="xbtn" id="closeBuy" aria-label="Close" data-aria="close">✕</button></div>
   <p class="sub" data-t="buySub"></p>
   <button class="opt main" id="findTrainBtn"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="ot"><b data-t="findTrain"></b><span data-t="findTrainSub"></span></span><span class="chev">›</span></button>
   <a class="opt alt" id="goSmooz" href="https://www.smooz.jp/Smooz/top.xhtml" target="_blank" rel="noopener"><span class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span><span class="ot"><b data-t="goSmooz"></b><span data-t="goSmoozSub"></span></span><span class="chev">›</span></a>
@@ -425,7 +435,8 @@
 </div></div>
 
 <div class="veil" id="setupVeil"><div class="panel" role="dialog" aria-modal="true">
-  <h3 data-t="setupTitle"></h3>
+  <div class="grab"></div>
+  <div class="fh"><h3 data-t="setupTitle"></h3><button class="xbtn" id="closeSetup" aria-label="Close" data-aria="close">✕</button></div>
   <p class="sub" data-t="setupSub"></p>
   <ol>
     <li><span data-t="step1"></span></li>
@@ -435,7 +446,6 @@
   </ol>
   <div class="upd" id="updBox"><b data-t="updTitle"></b><span data-t="updBody"></span></div>
   <a class="btn btn-p" id="copyLink" href="https://docs.google.com/spreadsheets/d/1uDUaGmOO5hCEYzbq2R-c-uAZTwX3m4uXDGRINgxt_1A/copy" target="_blank" rel="noopener" data-t="makeCopy"></a>
-  <button class="btn btn-s" style="margin-top:8px" id="closeSetup" data-t="close"></button>
   <p class="note" data-t="setupNote"></p>
 </div></div>
 
@@ -468,7 +478,7 @@
   /* ---------- text ---------- */
   var T = {
     en: {
-      history: 'History', backToday: '‹ Today', backHistory: '‹ History', showTicket: 'Show ticket', change: 'Change train or seat', cancel: 'Cancel',
+      history: 'History', today: 'Today', showTicket: 'Show ticket', change: 'Change train or seat', cancel: 'Cancel',
       cancelWhich: 'This booking has {n} seats. Cancel which?', someSeats: 'Some seats only', allSeats: 'All {n} seats',
       notPaid: 'NOT PAID YET', expiresIn: 'Link expires in {n} min', notHeld: 'Seat not held until you finish paying on Smooz (by {t}).', finishPay: 'Finish payment', notBuying: 'Not buying', pendTab: 'Not paid', pendBy: 'by {t}',
       noTicket: 'No ticket for today', nothing: 'Nothing booked and nothing waiting to be paid.', buy: 'Buy a Laview ticket', nextBooked: 'Next booked',
@@ -499,10 +509,10 @@
       prNote: 'Practice only: no card details, no real ticket. In your own copy this step happens on Smooz.', prPay: 'Pay {v} (practice)', prPayChange: 'Confirm change (practice)',
       prBooked: 'Booked', prChanged: 'Changed', prDoneNote: 'In your own copy, the Smooz email puts it in the app.', prSee: 'See it in the app',
       prGo: 'Practice booking', prGoSub: 'Pick a train and seats. Nothing is charged.', buySubDemo: "Check today's seats first, or try a practice booking.",
-      rfTitle: 'Refund this ticket? (practice)', rfBack: 'You get {v} back ({f} fee). In your own copy this happens on Smooz.', rfGo: 'Refund (practice)', rfKeep: 'Keep ticket'
+      rfTitle: 'Refund this ticket?', rfBack: 'You get {v} back ({f} fee). In your own copy this happens on Smooz.', rfGo: 'Refund (practice)', rfKeep: 'Keep ticket'
     },
     ja: {
-      history: '履歴', backToday: '‹ 今日', backHistory: '‹ 履歴', showTicket: 'チケットを表示', change: '乗車変更', cancel: '払い戻し',
+      history: '履歴', today: '今日', showTicket: 'チケットを表示', change: '乗車変更', cancel: '払い戻し',
       cancelWhich: '{n}席の予約です。どちらを払い戻しますか？', someSeats: '一部の座席のみ', allSeats: '全{n}席',
       notPaid: '未決済', expiresIn: 'リンクの有効期限まであと{n}分', notHeld: 'Smoozで決済が完了するまで座席は確保されません（{t}まで）。', finishPay: '決済を完了する', notBuying: '購入しない', pendTab: '未決済', pendBy: '{t}まで',
       noTicket: '今日のチケットはありません', nothing: '予約も未決済もありません。', buy: 'ラビューのチケットを購入', nextBooked: '次の予約',
@@ -533,7 +543,7 @@
       prNote: '練習のみ: カード情報は不要で、本物のチケットは発行されません。自分用のコピーでは、この手順はSmoozで行います。', prPay: '{v}を支払う（練習）', prPayChange: '変更を確定（練習）',
       prBooked: '予約しました', prChanged: '変更しました', prDoneNote: '自分用のコピーでは、Smoozのメールからアプリに入ります。', prSee: 'アプリで見る',
       prGo: '練習で予約', prGoSub: '列車と座席を選ぶ練習。料金はかかりません。', buySubDemo: '今日の空席を確認するか、練習で予約してみましょう。',
-      rfTitle: 'このチケットを払い戻しますか？（練習）', rfBack: '{v}が払い戻されます（手数料{f}）。自分用のコピーではSmoozで行います。', rfGo: '払い戻す（練習）', rfKeep: '払い戻さない'
+      rfTitle: 'このチケットを払い戻しますか？', rfBack: '{v}が払い戻されます（手数料{f}）。自分用のコピーではSmoozで行います。', rfGo: '払い戻す（練習）', rfKeep: '払い戻さない'
     }
   };
   function t(key, vars) {
@@ -648,7 +658,7 @@
         seg('setClock', [['24', '24h'], ['12', '12h']], clockMode) + '</div></div>' +
       (SHARE ? '' : routeSeatsHTML(mu)) +
       '<div class="sec">' + t('secDemo') + '</div><div class="grp">' +
-        (DEMO ? '' : '<a class="srow lnk" id="setTryDemo" href="' + esc(DEMO_URL) + '" target="_blank" rel="noopener"><div class="l"><b>' + t('tryDemo') + '</b><span>' + esc(t(SHARE ? 'tryDemoSubShare' : 'tryDemoSub')) + '</span></div><span class="chev">›</span></a>') +
+        (DEMO ? '' : '<a class="srow lnk" id="setTryDemo" href="' + esc(DEMO_URL) + '" target="_blank"><div class="l"><b>' + t('tryDemo') + '</b><span>' + esc(t(SHARE ? 'tryDemoSubShare' : 'tryDemoSub')) + '</span></div><span class="chev">›</span></a>') +
         '<button class="srow lnk" id="setOwn" data-act="setOwn"><div class="l"><b>' + t('ownCopy') + '</b><span>' + esc(t(SHARE ? 'ownCopySubShare' : 'ownCopySub')) + '</span></div><span class="chev">›</span></button>' +
         (DEMO ? '<button class="srow lnk" id="setDemoRestart" data-act="demoRestart"><div class="l"><b>' + t('demoRestart') + '</b><span>' + esc(t('demoRestartSub')) + '</span></div><span class="chev">›</span></button>' : '') + '</div>';
   }
@@ -664,7 +674,6 @@
   function renderStatic() {
     document.documentElement.lang = lang;
     Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = t(el.getAttribute('data-t')); });
-    $('toHistory').textContent = t('history');
     Array.prototype.forEach.call(document.querySelectorAll('[data-aria]'), function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-aria'))); });
     renderTools();
     renderSettings();
@@ -938,13 +947,15 @@
     if (!pickEnd) { pk.hidden = true; pk.innerHTML = ''; return; }
     var cur = findRoute[pickEnd], list = SET_STATIONS.indexOf(cur) < 0 ? SET_STATIONS.concat([cur]) : SET_STATIONS;
     pk.setAttribute('aria-label', t(pickEnd === 'from' ? 'pickFrom' : 'pickTo'));
-    pk.innerHTML = '<div class="ph"><b>' + esc(t(pickEnd === 'from' ? 'pickFrom' : 'pickTo')) + '</b><span>' + esc(t('pickNote')) + '</span></div><div class="pl" role="listbox">' +
+    pk.innerHTML = '<div class="ph"><b>' + esc(t(pickEnd === 'from' ? 'pickFrom' : 'pickTo')) + '</b><span>' + esc(t('pickNote')) + '</span></div><div class="pl">' +
       list.map(function (s) {
-        return '<button role="option" data-act="pickSt" data-v="' + esc(s) + '" aria-selected="' + (s === cur) + '"><span>' + esc(station(s)) + '</span>' + (s === cur ? '<span>✓</span>' : '') + '</button>';
+        return '<button data-act="pickSt" data-v="' + esc(s) + '"' + (s === cur ? ' aria-current="true"' : '') + '><span>' + esc(station(s)) + '</span>' + (s === cur ? '<span aria-hidden="true">✓</span>' : '') + '</button>';
       }).join('') + '</div>';
     pk.hidden = false;
+    var bar = $('findRoute').parentNode;
+    pk.style.top = (bar.offsetTop + bar.offsetHeight + 6) + 'px'; /* just under the route bar */
   }
-  function openPick(k) { pickEnd = pickEnd === k ? null : k; renderFindRoute(); if (pickEnd) { var o = $('findPick').querySelector('[aria-selected="true"]'); if (o) { o.scrollIntoView({ block: 'nearest' }); o.focus(); } } }
+  function openPick(k) { pickEnd = pickEnd === k ? null : k; renderFindRoute(); if (pickEnd) { var pl = $('findPick').querySelector('.pl'), o = pl.querySelector('[aria-current="true"]'); if (o) { pl.scrollTop = Math.max(0, o.offsetTop - pl.offsetTop - 4); o.focus({ preventScroll: true }); } } }
   function closePick(refocus) {
     if (!pickEnd) return;
     var k = pickEnd; pickEnd = null; renderFindRoute();
@@ -1437,7 +1448,7 @@
     if (!SHARE && e.target.closest('#changeBtn') && S && S.home.today[selected]) { e.preventDefault(); openFinder(S.home.today[selected]); return; }
     var fake = e.target.closest('a[href^="#"]');
     if (fake && !api) { e.preventDefault(); setStatus('demoLink', false); return; }
-    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#closeSetup,#showTicket,#closeTicket,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
+    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#closeSetup,#closeBuy,#showTicket,#closeTicket,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
     if (!el) return;
     if (el.hasAttribute('data-dismiss')) { dismiss(el.getAttribute('data-dismiss')); renderHome(); return; }
     if (el.hasAttribute('data-chip')) { selected = +el.getAttribute('data-chip'); renderHome(); }
@@ -1455,6 +1466,7 @@
     else if (el.id === 'shareGo') doShare();
     else if (el.getAttribute('data-act') === 'shTog') { var k = el.getAttribute('data-v'); shOpt[k] = !shOpt[k]; renderShare(); }
     else if (el.id === 'closeSetup') closeVeil($('setupVeil'));
+    else if (el.id === 'closeBuy') closeVeil($('buyVeil'));
     else if (el.id === 'findTrainBtn') openFinder();
     else if (el.id === 'closeFind') closeVeil($('findVeil'));
     else if (el.getAttribute('data-act') === 'pickEnd') openPick(el.getAttribute('data-v'));
@@ -1487,9 +1499,15 @@
     else if (el.getAttribute('data-act') === 'theme') { theme = theme === 'dark' ? 'light' : 'dark'; pref('theme', theme); applyTheme(); renderTools(); }
   });
 
+  var shownKey = '';
   function apply(json, keepSelection) {
+    var had = !!S;
     S = JSON.parse(json);
     clockOffset = S.now - Date.now();
+    /* a sync that found nothing new leaves the screen alone (no rebuild, an open cancel sheet stays open) */
+    var key = JSON.stringify([S.today, S.home, S.history, S.route]);
+    if (had && keepSelection && key === shownKey) return;
+    shownKey = key;
     if (!keepSelection) selected = defaultSelection();
     var sb = document.getElementById('settingsBody');
     if (!(sb && sb.contains(document.activeElement))) renderSettings(); /* never rebuild a picker the user has open */
@@ -1582,10 +1600,10 @@
 
   /* ---------- mock API: local testing (?empty, ?pending, ?at=HH:MM) and the public demo ---------- */
   function demoPast(bk, ds) {
-    var rows = [[-1, '17:30', 'ちちぶ29号', 4, '9D'], [-3, '17:00', 'むさし27号', 2, '6A'], [-5, '18:00', 'むさし31号', 5, '3C'], [-8, '17:30', 'ちちぶ29号', 2, '6B'],
-      [-11, '18:30', 'ちちぶ33号', 7, '2A'], [-15, '17:30', 'ちちぶ29号', 2, '6A'], [-19, '17:00', 'むさし27号', 1, '3D'], [-24, '17:30', 'ちちぶ29号', 3, '8C'],
-      [-30, '18:00', 'むさし31号', 2, '6A'], [-38, '17:30', 'ちちぶ29号', 4, '10B'], [-47, '19:00', 'ちちぶ37号', 6, '4D'], [-58, '17:30', 'ちちぶ29号', 2, '6A'],
-      [-71, '17:00', 'むさし27号', 5, '1C'], [-85, '17:30', 'ちちぶ29号', 2, '6B'], [-99, '18:00', 'むさし31号', 3, '7A']];
+    var rows = [[-1, '17:30', 'ちちぶ29号', 4, '9D'], [-3, '17:00', 'むさし27号', 2, '6A'], [-5, '18:00', 'むさし31号', 5, '3C'], [-8, '17:30', 'ちちぶ29号', 2, '6A'],
+      [-11, '18:30', 'ちちぶ33号', 7, '2A'], [-15, '17:30', 'ちちぶ29号', 7, '3C'], [-19, '17:00', 'むさし27号', 1, '3D'], [-24, '17:30', 'ちちぶ29号', 3, '8C'],
+      [-30, '18:00', 'むさし31号', 2, '6A'], [-38, '17:30', 'ちちぶ29号', 4, '10B'], [-47, '19:00', 'ちちぶ37号', 6, '4D'], [-58, '17:30', 'ちちぶ29号', 4, '10B'],
+      [-71, '17:00', 'むさし27号', 5, '1C'], [-85, '17:30', 'ちちぶ29号', 2, '6A'], [-99, '18:00', 'むさし31号', 3, '7A']];
     return rows.map(function (r, i) {
       var arr = r[1] === '17:00' ? '17:31' : r[1] === '17:30' ? '18:05' : r[1] === '18:00' ? '18:31' : r[1] === '18:30' ? '19:05' : '19:35';
       var x = {};
@@ -1617,13 +1635,8 @@
         for (var k in extra || {}) b[k] = extra[k];
         return b;
       }
-      function hm(ms) { var d = new Date(ms + 9 * 3600000); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
-      var liveDep = Math.floor((now - 12 * 60000) / 60000) * 60000;
-      var demoLive = false && hm(liveDep) < hm(liveDep + 35 * 60000) && hm(liveDep + 3 * 3600000) > hm(liveDep);
-      var t1 = demoLive ? bk(today, hm(liveDep), hm(liveDep + 35 * 60000), 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }, { car: 2, seat: '6B' }])
-        : bk(today, '17:30', '18:05', 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }, { car: 2, seat: '6B' }]);
-      var t2 = demoLive ? bk(today, hm(liveDep + 3 * 3600000), hm(liveDep + 3 * 3600000 + 39 * 60000), 'むさし' + '57号', [{ car: 5, seat: '3C' }])
-        : bk(today, '21:00', '21:39', 'むさし' + '57号', [{ car: 5, seat: '3C' }]);
+      var t1 = bk(today, '17:30', '18:05', 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }, { car: 2, seat: '6B' }]);
+      var t2 = bk(today, '21:00', '21:39', 'むさし' + '57号', [{ car: 5, seat: '3C' }]);
       var changed = bk(ds(-4), '18:00', '18:31', 'むさし' + '31号', [{ car: 2, seat: '6A' }], { changed: true });
       changed.timeline.push({ kind: 'change', at: now - 3000000, prev: { train: 'ちちぶ' + '25号', dep: '16:30', seats: [{ car: 4, seat: '10B' }] } });
       var past = [
@@ -1642,7 +1655,7 @@
         home: { today: todays, next: DM ? null : empty ? bk(ds(2), '17:30', '18:05', 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }]) : null, pending: pend },
         route: { from: '池袋', to: '入間市', pm: true },
         history: {
-          stats: DM ? { spent: 9000, trips: 15, avg: 600, seat: { label: 'Car 2 · 6A', count: 6 }, train: { dep: '17:30', train: 'ちちぶ' + '29号', from: '池袋', to: '入間市' }, days: [3, 1, 4, 0, 5, 0, 2], usualDays: [true, false, true, false, true, false, false] } : { spent: 58200, trips: 97, avg: 600, seat: { label: 'Car 2 · 6A', count: 41 },
+          stats: DM ? null : { spent: 58200, trips: 97, avg: 600, seat: { label: 'Car 2 · 6A', count: 41 },
             train: { dep: '17:30', train: 'ちちぶ' + '29号', from: '池袋', to: '入間市' }, days: [30, 4, 28, 3, 31, 0, 1],
             usualDays: [true, false, true, false, true, false, false] },
           days: []
@@ -1650,28 +1663,44 @@
       };
       /* one booking list (same shape as the server's); home and history are rebuilt from it like the real views */
       function byDep(a, b) { return a.dep < b.dep ? -1 : a.dep > b.dep ? 1 : 0; }
+      /* demo stats come from the sample rows, the same way the server's historyView counts them */
+      function mode(m) { var best = null; Object.keys(m).forEach(function (k) { if (!best || m[k].n > best.n) best = m[k]; }); return best; }
+      function demoStats(rows) {
+        var spent = 0, trips = 0, seatsN = 0, fares = 0, seats = {}, trains = {}, wd = [0, 0, 0, 0, 0, 0, 0], seen = {};
+        rows.forEach(function (b) {
+          spent += b.total - b.refunded;
+          if (b.status !== 'BOOKED') return;
+          trips++; fares += b.total - b.refunded; seatsN += b.seats.length;
+          if (!seen[b.date]) { seen[b.date] = true; wd[(new Date(b.date + 'T00:00:00Z').getUTCDay() + 6) % 7]++; }
+          b.seats.forEach(function (x) { var k = x.car + '-' + x.seat; seats[k] = seats[k] || { label: 'Car ' + x.car + ' · ' + x.seat, n: 0 }; seats[k].n++; });
+          var tk = b.dep + '|' + b.train; trains[tk] = trains[tk] || { dep: b.dep, train: b.train, from: b.from, to: b.to, n: 0 }; trains[tk].n++;
+        });
+        var max = Math.max.apply(null, wd), seat = mode(seats), train = mode(trains);
+        return { spent: spent, trips: trips, avg: seatsN ? Math.round(fares / seatsN) : 0, seat: seat ? { label: seat.label, count: seat.n } : null,
+          train: train ? { dep: train.dep, train: train.train, from: train.from, to: train.to } : null, days: wd, usualDays: wd.map(function (n) { return n > 0 && n >= 0.6 * max; }) };
+      }
       function rebuild() {
-        var days = {};
-        all.forEach(function (b) { if (b.status !== 'REPLACED' && b.date <= today) (days[b.date] = days[b.date] || []).push(b); });
+        var days = {}, rows = [];
+        all.forEach(function (b) { if (b.status !== 'REPLACED' && b.date <= today) { rows.push(b); (days[b.date] = days[b.date] || []).push(b); } });
+        if (DM) state.history.stats = demoStats(rows);
         state.home.today = all.filter(function (b) { return b.status === 'BOOKED' && b.date === today; }).sort(byDep);
         state.history.days = Object.keys(days).sort().reverse().map(function (d) { return { date: d, tickets: days[d].sort(byDep) }; });
       }
       rebuild();
-      var initial = JSON.stringify({ all: all, stats: state.history.stats });
+      var initial = JSON.stringify(all);
       var loadedAt = Date.now();
-      function reset() { var o = JSON.parse(initial); all = o.all; state.history.stats = o.stats; rebuild(); loadedAt = Date.now(); }
+      function reset() { all = JSON.parse(initial); rebuild(); loadedAt = Date.now(); }
       function fresh() { state.now = now + (Date.now() - loadedAt); return JSON.stringify(state); }
       function live(no) { return all.filter(function (b) { return b.no === no && b.status === 'BOOKED'; })[0]; }
       /* practice booking (demo): a new booking, or a change that replaces oldNo, the way the server's change event does */
       function practiceBook(nb, oldNo, at) {
-        var st = state.history.stats, old = oldNo ? live(oldNo) : null;
+        var old = oldNo ? live(oldNo) : null;
         var b = bk(nb.date, nb.dep, nb.arr, nb.train, nb.seats, { from: nb.from, to: nb.to, adults: nb.adults, children: 0, total: nb.total, timeline: [{ kind: 'purchase', at: at }] });
         if (old) {
           old.status = 'REPLACED'; old.replacedBy = b.no;
           b.changed = true; b.refunded = old.refunded;
           b.timeline = old.timeline.concat([{ kind: 'change', at: at, prev: { train: old.train, dep: old.dep, seats: old.seats } }]);
-          st.spent += b.total - old.total;
-        } else { st.spent += b.total; st.trips++; }
+        }
         all.push(b); rebuild();
         return { no: b.no, json: fresh() };
       }
@@ -1680,7 +1709,7 @@
         var r = live(no);
         if (r) {
           var back = Math.max(0, r.total - r.refunded - 100 * r.seats.length);
-          r.refunded += back; state.history.stats.spent -= back; state.history.stats.trips--;
+          r.refunded += back;
           r.timeline.push({ kind: 'refund', at: at, seats: r.seats.map(function (x) { return { car: x.car, seat: x.seat }; }) });
           r.cancelledSeats = r.seats; r.seats = []; r.status = 'CANCELLED';
           rebuild();
