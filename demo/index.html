@@ -307,6 +307,15 @@
   .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:132px;overflow:auto}
   .shnote{font-size:12px;color:var(--few);margin:8px 4px 0}
   .shlive{font-size:12px;color:var(--dim);margin:8px 4px 0}
+  .dsTiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .dsTile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 4px 10px;min-height:84px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--text);font-size:12px;cursor:pointer}
+  .dsTile i{width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center}
+  .dsTile svg{width:20px;height:20px}
+  .dsDone{text-align:center;padding:18px 0 4px}
+  .dsDone i{width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+  .dsDone svg{width:26px;height:26px}
+  .dsDone b{display:block;font-size:17px;margin-top:12px}
+  .dsDone span{display:block;font-size:13px;color:var(--dim);margin-top:4px}
   .btn svg{width:18px;height:18px;margin-right:8px;flex:0 0 auto}
   .btn-p.shgo{margin-top:14px}
   .invalid{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:15px;color:var(--dim)}
@@ -453,6 +462,12 @@
   <div id="shareBody"></div>
 </div></div>
 
+<div class="veil" id="demoVeil"><div class="panel" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="fh"><h3 id="demoTitle"></h3><button class="xbtn" id="closeDemo" aria-label="Close" data-aria="close">✕</button></div>
+  <div id="demoBody"></div>
+</div></div>
+
 <div class="veil" id="setupVeil"><div class="panel" role="dialog" aria-modal="true">
   <div class="grab"></div>
   <div class="fh"><h3 data-t="setupTitle"></h3><button class="xbtn" id="closeSetup" aria-label="Close" data-aria="close">✕</button></div>
@@ -537,7 +552,7 @@
       goSmooz: 'Go to Smooz', goSmoozSub: 'Open the Smooz site to buy', findTitle: "Today's Laviews", pickFrom: 'From', pickTo: 'To', pickNote: 'this search only', refresh: '↻ Refresh', checkNow: 'Check mail now', buyOnSmooz: 'Buy on Smooz',
       stSeats: 'Seats', stFew: 'Few left', stFull: 'Full', inMin: 'in {n} min', updatedSmooz: 'Updated {t} · from Smooz', findLoading: 'Checking Smooz…',
       noTrains: 'No more Laviews today.', noRoute: 'This route is not on Smooz seat search.', findErr: "Couldn't load trains. Smooz may be busy.", continueSmooz: 'Continue on Smooz', yourTrain: 'Your train', swapDir: 'Swap direction',
-      share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', shareEnded: 'This train has arrived, so this link has ended.', shareCancelled: 'This ticket was cancelled.', shareChanged: 'This ticket was changed. Ask the person who shared it for a new link.', shareOffline: "Can't load this ticket right now. Check your connection and tap the arrow to try again.", checkingShare: 'Checking for changes…', noUpdate: "Couldn't check for changes", checkShare: 'Check for changes', shLive: 'The link updates if the ticket is changed and ends when the train arrives.', shLiveFail: "Couldn't save the live link. Tap Share again.", shareCar: 'Car {c} · seats {s}',
+      share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', demoShareTitle: 'Share (demo)', demoShareSub: "In the real app this opens your phone's share menu, so you can send the link by message, mail or chat. Nothing is sent in the demo.", dsMsg: 'Messages', dsMail: 'Mail', dsCopy: 'Copy', dsMore: 'More', demoSent: 'Sent (demo)', demoSentSub: 'Nothing was actually sent.', demoOk: 'OK', demoNoTitle: 'Not in the demo', demoNoTicket: 'In the real app this opens your ticket on the Smooz site.', demoNoLink: 'In the real app this opens the Smooz site.', shareEnded: 'This train has arrived, so this link has ended.', shareCancelled: 'This ticket was cancelled.', shareChanged: 'This ticket was changed. Ask the person who shared it for a new link.', shareOffline: "Can't load this ticket right now. Check your connection and tap the arrow to try again.", checkingShare: 'Checking for changes…', noUpdate: "Couldn't check for changes", checkShare: 'Check for changes', shLive: 'The link updates if the ticket is changed and ends when the train arrives.', shLiveFail: "Couldn't save the live link. Tap Share again.", shareCar: 'Car {c} · seats {s}',
       unofficial: 'Unofficial, not made by Seibu', secDemo: 'DEMO', demoExit: 'Exit', demoRestart: 'Start the demo again', demoRestartSub: 'Clears the practice bookings and goes home', tryDemo: 'Try the demo', tryDemoSub: 'Sample data and a practice booking. Your trips are not used.', tryDemoSubShare: 'See how the app works with sample data', ownCopy: 'Make your own copy', ownCopySub: 'Steps to set it up for your Gmail', ownCopySubShare: 'Track your own Smooz tickets', updTitle: 'Updates', updBody: 'Your copy does not update by itself. To get a new version, delete your copy and the installed app, then do these steps again. Your trips come back from your email.', makeCopy: 'Make a copy', close: 'Close', setupNote: 'Works with tickets bought on Smooz with your Gmail address. Nobody else can open your copy.', switchTheme: 'Switch light or dark', settings: 'Settings', secLang: 'LANGUAGE', language: 'Language', secClock: 'CLOCK', timeFormat: 'Time format', timeFormatSub: '17:30 or 5:30 pm', secRoute: 'MY ROUTE', homeStation: 'Home station', destination: 'Destination', smartDir: 'Smart direction', smartDirSub: 'Before {t} home → destination, after that the way back', mostUsed: 'Most used: {a} → {b}', reset: 'Reset', secSeats: 'SEATS', partySize: 'Party size', partySub: '"Few left" trains warn you when you need 2 or more', less: 'Fewer', more: 'More', fewParty: 'Few left, may not fit {n}', updating: 'Updating…', updateFail: "Couldn't update · {t}",
       prTagRf: 'PRACTICE', prPerson: '{n} person', prPeople: '{n} people', prAuto: 'seats chosen for you', prTrain: 'Train', prCarSeats: 'Car · seats', prTotal: 'Total',
       prUrlA: 'Practice site', prUrlB: 'inside LaView+', prCloseSite: 'Close the practice site', prLoading: 'Opening the booking site…', prSite: 'Practice Booking Site', prSiteSub: 'Limited express ticket purchase',
@@ -572,7 +587,7 @@
       goSmooz: 'Smoozへ', goSmoozSub: 'Smoozのサイトで購入', findTitle: '今日のラビュー', pickFrom: '出発', pickTo: '到着', pickNote: 'この検索のみ', refresh: '↻ 更新', checkNow: '今すぐメールを確認', buyOnSmooz: 'Smoozで購入',
       stSeats: '空席あり', stFew: '残りわずか', stFull: '満席', inMin: 'あと{n}分', updatedSmooz: '{t}更新 · Smoozより', findLoading: 'Smoozを確認中…',
       noTrains: '今日のラビューはもうありません。', noRoute: 'この区間はSmoozの空席照会に対応していません。', findErr: '列車を読み込めませんでした。Smoozが混み合っている可能性があります。', continueSmooz: 'Smoozで続ける', yourTrain: 'ご乗車の列車', swapDir: '方向を入れ替え',
-      share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', shareEnded: '列車が到着したため、このリンクは終了しました。', shareCancelled: 'このチケットは払い戻しされました。', shareChanged: 'このチケットは変更されました。共有した人に新しいリンクを頼んでください。', shareOffline: 'チケットを読み込めません。接続を確認し、矢印を押してもう一度お試しください。', checkingShare: '変更を確認中…', noUpdate: '変更を確認できませんでした', checkShare: '変更を確認', shLive: 'チケットが変更されるとリンクも更新され、列車の到着でリンクは終了します。', shLiveFail: 'ライブリンクを保存できませんでした。もう一度「共有」を押してください。', shareCar: '{c}号車 · {s}',
+      share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', demoShareTitle: '共有（デモ）', demoShareSub: '実際のアプリでは端末の共有メニューが開き、メッセージやメール、チャットでリンクを送れます。デモでは何も送信されません。', dsMsg: 'メッセージ', dsMail: 'メール', dsCopy: 'コピー', dsMore: 'その他', demoSent: '送信しました（デモ）', demoSentSub: '実際には何も送信されていません。', demoOk: 'OK', demoNoTitle: 'デモでは使えません', demoNoTicket: '実際のアプリでは、Smoozのサイトでチケットが開きます。', demoNoLink: '実際のアプリでは、Smoozのサイトが開きます。', shareEnded: '列車が到着したため、このリンクは終了しました。', shareCancelled: 'このチケットは払い戻しされました。', shareChanged: 'このチケットは変更されました。共有した人に新しいリンクを頼んでください。', shareOffline: 'チケットを読み込めません。接続を確認し、矢印を押してもう一度お試しください。', checkingShare: '変更を確認中…', noUpdate: '変更を確認できませんでした', checkShare: '変更を確認', shLive: 'チケットが変更されるとリンクも更新され、列車の到着でリンクは終了します。', shLiveFail: 'ライブリンクを保存できませんでした。もう一度「共有」を押してください。', shareCar: '{c}号車 · {s}',
       unofficial: '非公式アプリ（西武鉄道とは無関係）', secDemo: 'デモ', demoExit: '終了', demoRestart: 'デモをやり直す', demoRestartSub: '練習予約を消してホームに戻ります', tryDemo: 'デモを試す', tryDemoSub: 'サンプルデータと練習予約。あなたの旅程は使われません。', tryDemoSubShare: 'サンプルデータでアプリの動きを見る', ownCopy: '自分用のコピーを作る', ownCopySub: 'あなたのGmail用の設定手順', ownCopySubShare: 'あなたのSmoozチケットを記録', updTitle: 'アップデート', updBody: 'コピーは自動では更新されません。新しいバージョンにするには、コピーとインストールしたアプリを削除し、もう一度この手順を行ってください。旅程はメールから戻ります。', makeCopy: 'コピーを作成', close: '閉じる', setupNote: 'あなたのGmailアドレスでSmoozで購入したチケットに対応しています。あなたのコピーは他の人には開けません。', switchTheme: 'ライト/ダーク切り替え', settings: '設定', secLang: '言語', language: '言語', secClock: '時計', timeFormat: '時刻の表示', timeFormatSub: '17:30 または 午後5:30', secRoute: 'よく使う区間', homeStation: '自宅の駅', destination: '行き先', smartDir: '自動で向きを切り替え', smartDirSub: '{t}まで 自宅→行き先、それ以降は帰り', mostUsed: '一番多い区間: {a} → {b}', reset: 'リセット', secSeats: '座席', partySize: '人数', partySub: '「残りわずか」の列車は2人以上のとき知らせます', less: '減らす', more: '増やす', fewParty: '残りわずか（{n}名は難しいかも）', updating: '更新中…', updateFail: '更新できませんでした · {t}',
       prTagRf: '練習', prPerson: '{n}名', prPeople: '{n}名', prAuto: '座席は自動で選ばれます', prTrain: '列車', prCarSeats: '号車・座席', prTotal: '合計',
       prUrlA: '練習サイト', prUrlB: 'LaView+内', prCloseSite: '練習サイトを閉じる', prLoading: '予約サイトを開いています…', prSite: '練習予約サイト', prSiteSub: '特急券の購入',
@@ -1342,6 +1357,30 @@
       (shFail ? '<p class="shnote" id="shareFail">' + esc(t('shLiveFail')) + '</p>' : '') +
       '<button class="btn btn-p shgo" id="shareGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>' + t(shCopied ? 'copied' : 'share') + '</span></button>';
   }
+  /* demo: a pretend share menu instead of the phone's real one; nothing is sent */
+  var DS_ICONS = {
+    dsMsg: '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
+    dsMail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    dsCopy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    dsMore: '<circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/>'
+  };
+  function demoShare(txt) {
+    $('demoTitle').textContent = t('demoShareTitle');
+    $('demoBody').innerHTML = '<p class="sub">' + esc(t('demoShareSub')) + '</p><div class="msg">' + esc(txt) + '</div><div class="dsTiles">' +
+      ['dsMsg', 'dsMail', 'dsCopy', 'dsMore'].map(function (k) {
+        return '<button class="dsTile" data-act="dsSend"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + DS_ICONS[k] + '</svg></i>' + esc(t(k)) + '</button>';
+      }).join('') + '</div>';
+    openVeil($('demoVeil'));
+  }
+  function demoSent() {
+    $('demoBody').innerHTML = '<div class="dsDone"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><b>' + esc(t('demoSent')) + '</b><span>' + esc(t('demoSentSub')) + '</span></div>' +
+      '<button class="btn btn-p" data-act="dsOk">' + esc(t('demoOk')) + '</button>';
+  }
+  function demoNote(key) {
+    $('demoTitle').textContent = t('demoNoTitle');
+    $('demoBody').innerHTML = '<p class="sub">' + esc(t(key)) + '</p><button class="btn btn-p" data-act="dsNoteOk">' + esc(t('demoOk')) + '</button>';
+    openVeil($('demoVeil'));
+  }
   function copyText(txt, done) {
     function fallback() {
       var ta = document.createElement('textarea');
@@ -1357,6 +1396,7 @@
     var b = S && S.home.today[selected];
     if (!b) return;
     var txt = shareText(b);
+    if (DEMO) { demoShare(txt); return; }
     if (shTok) {
       shFail = false;
       call('createShare', function () {}, function () { shFail = true; if ($('shareVeil').classList.contains('show')) renderShare(); }, [shTok, b.no, { ticket: shOpt.ticket, change: shOpt.change, cancel: shOpt.cancel, no: shOpt.no }]);
@@ -1567,7 +1607,7 @@
   });
   function demoRestart() { prClose(); window.TT_MOCK.reset(); [].slice.call(document.querySelectorAll('.veil.show')).forEach(closeVeil); S = null; selected = 0; start(); go('home'); }
   document.addEventListener('click', function (e) {
-    if (e.target.id === 'setupVeil' || e.target.id === 'settingsVeil' || e.target.id === 'ticketVeil' || e.target.id === 'shareVeil' || e.target.id === 'buyVeil' || e.target.id === 'findVeil' || e.target.id === 'refundVeil') { closeVeil(e.target); return; }
+    if (e.target.id === 'setupVeil' || e.target.id === 'settingsVeil' || e.target.id === 'ticketVeil' || e.target.id === 'shareVeil' || e.target.id === 'buyVeil' || e.target.id === 'findVeil' || e.target.id === 'refundVeil' || e.target.id === 'demoVeil') { closeVeil(e.target); return; }
     if (pickEnd && !e.target.closest('#findPick,[data-act="pickEnd"]')) closePick();
     var buyEl = e.target.closest('#buyLink,#buyAnother');
     if (buyEl) { e.preventDefault(); openVeil($('buyVeil')); return; }
@@ -1576,6 +1616,14 @@
     if (DEMO && S && S.home.today[selected]) {
       if (e.target.closest('#changeBtn')) { e.preventDefault(); prOpen({ old: S.home.today[selected] }); return; }
       if (e.target.closest('#ticketArea a.btn-d,#cancelSheet a')) { e.preventDefault(); openRefund(); return; }
+    }
+    /* demo: sample links lead nowhere, so say so instead of doing nothing */
+    if (DEMO) {
+      var dl = e.target.closest('a[href^="#"]');
+      if (dl && dl.getAttribute('href').length > 1) { e.preventDefault(); demoNote(dl.getAttribute('href') === '#ticket' ? 'demoNoTicket' : 'demoNoLink'); return; }
+      if (e.target.closest('[data-act="dsSend"]')) { demoSent(); return; }
+      if (e.target.closest('[data-act="dsOk"]')) { closeVeil($('demoVeil')); closeVeil($('shareVeil')); return; }
+      if (e.target.closest('[data-act="dsNoteOk"],#closeDemo')) { closeVeil($('demoVeil')); return; }
     }
     if (!SHARE && e.target.closest('#changeBtn') && S && S.home.today[selected]) { e.preventDefault(); openFinder(S.home.today[selected]); return; }
     var fake = e.target.closest('a[href^="#"]');
