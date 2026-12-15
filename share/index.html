@@ -306,6 +306,7 @@
   .mine{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--blue2);background:var(--tagXBg);padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:1px}
   .msg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:132px;overflow:auto}
   .shnote{font-size:12px;color:var(--few);margin:8px 4px 0}
+  .shlive{font-size:12px;color:var(--dim);margin:8px 4px 0}
   .btn svg{width:18px;height:18px;margin-right:8px;flex:0 0 auto}
   .btn-p.shgo{margin-top:14px}
   .invalid{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:15px;color:var(--dim)}
@@ -536,7 +537,7 @@
       goSmooz: 'Go to Smooz', goSmoozSub: 'Open the Smooz site to buy', findTitle: "Today's Laviews", pickFrom: 'From', pickTo: 'To', pickNote: 'this search only', refresh: '↻ Refresh', checkNow: 'Check mail now', buyOnSmooz: 'Buy on Smooz',
       stSeats: 'Seats', stFew: 'Few left', stFull: 'Full', inMin: 'in {n} min', updatedSmooz: 'Updated {t} · from Smooz', findLoading: 'Checking Smooz…',
       noTrains: 'No more Laviews today.', noRoute: 'This route is not on Smooz seat search.', findErr: "Couldn't load trains. Smooz may be busy.", continueSmooz: 'Continue on Smooz', yourTrain: 'Your train', swapDir: 'Swap direction',
-      share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', shareCar: 'Car {c} · seats {s}',
+      share: 'Share', shareTitle: 'Share ticket', shInclude: 'INCLUDE', shPreview: 'PREVIEW', shTicket: 'Ticket link', shTicketSub: 'Opens the Smooz ticket', shChange: 'Change link', shChangeSub: 'Lets them change the train or seat', shCancel: 'Cancel link', shCancelSub: 'Lets them cancel it', shNo: 'Booking number', shWarn: 'Anyone with this link can change or cancel this ticket.', copied: 'Copied', shareBad: 'This share link is not valid.', shareEnded: 'This train has arrived, so this link has ended.', shareCancelled: 'This ticket was cancelled.', shareChanged: 'This ticket was changed. Ask the person who shared it for a new link.', shareOffline: "Can't load this ticket right now. Check your connection and tap the arrow to try again.", checkingShare: 'Checking for changes…', noUpdate: "Couldn't check for changes", checkShare: 'Check for changes', shLive: 'The link updates if the ticket is changed and ends when the train arrives.', shLiveFail: "Couldn't save the live link. Tap Share again.", shareCar: 'Car {c} · seats {s}',
       unofficial: 'Unofficial, not made by Seibu', secDemo: 'DEMO', demoExit: 'Exit', demoRestart: 'Start the demo again', demoRestartSub: 'Clears the practice bookings and goes home', tryDemo: 'Try the demo', tryDemoSub: 'Sample data and a practice booking. Your trips are not used.', tryDemoSubShare: 'See how the app works with sample data', ownCopy: 'Make your own copy', ownCopySub: 'Steps to set it up for your Gmail', ownCopySubShare: 'Track your own Smooz tickets', updTitle: 'Updates', updBody: 'Your copy does not update by itself. To get a new version, delete your copy and the installed app, then do these steps again. Your trips come back from your email.', makeCopy: 'Make a copy', close: 'Close', setupNote: 'Works with tickets bought on Smooz with your Gmail address. Nobody else can open your copy.', switchTheme: 'Switch light or dark', settings: 'Settings', secLang: 'LANGUAGE', language: 'Language', secClock: 'CLOCK', timeFormat: 'Time format', timeFormatSub: '17:30 or 5:30 pm', secRoute: 'MY ROUTE', homeStation: 'Home station', destination: 'Destination', smartDir: 'Smart direction', smartDirSub: 'Before {t} home → destination, after that the way back', mostUsed: 'Most used: {a} → {b}', reset: 'Reset', secSeats: 'SEATS', partySize: 'Party size', partySub: '"Few left" trains warn you when you need 2 or more', less: 'Fewer', more: 'More', fewParty: 'Few left, may not fit {n}', updating: 'Updating…', updateFail: "Couldn't update · {t}",
       prTagRf: 'PRACTICE', prPerson: '{n} person', prPeople: '{n} people', prAuto: 'seats chosen for you', prTrain: 'Train', prCarSeats: 'Car · seats', prTotal: 'Total',
       prUrlA: 'Practice site', prUrlB: 'inside LaView+', prCloseSite: 'Close the practice site', prLoading: 'Opening the booking site…', prSite: 'Practice Booking Site', prSiteSub: 'Limited express ticket purchase',
@@ -571,7 +572,7 @@
       goSmooz: 'Smoozへ', goSmoozSub: 'Smoozのサイトで購入', findTitle: '今日のラビュー', pickFrom: '出発', pickTo: '到着', pickNote: 'この検索のみ', refresh: '↻ 更新', checkNow: '今すぐメールを確認', buyOnSmooz: 'Smoozで購入',
       stSeats: '空席あり', stFew: '残りわずか', stFull: '満席', inMin: 'あと{n}分', updatedSmooz: '{t}更新 · Smoozより', findLoading: 'Smoozを確認中…',
       noTrains: '今日のラビューはもうありません。', noRoute: 'この区間はSmoozの空席照会に対応していません。', findErr: '列車を読み込めませんでした。Smoozが混み合っている可能性があります。', continueSmooz: 'Smoozで続ける', yourTrain: 'ご乗車の列車', swapDir: '方向を入れ替え',
-      share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', shareCar: '{c}号車 · {s}',
+      share: '共有', shareTitle: 'チケットを共有', shInclude: '含める内容', shPreview: 'プレビュー', shTicket: 'チケットのリンク', shTicketSub: 'Smoozのチケットを開きます', shChange: '変更のリンク', shChangeSub: '列車や座席を変更できます', shCancel: '払い戻しのリンク', shCancelSub: '払い戻しができます', shNo: '購入番号', shWarn: 'このリンクを知っている人は、このチケットを変更・払い戻しできます。', copied: 'コピーしました', shareBad: 'この共有リンクは無効です。', shareEnded: '列車が到着したため、このリンクは終了しました。', shareCancelled: 'このチケットは払い戻しされました。', shareChanged: 'このチケットは変更されました。共有した人に新しいリンクを頼んでください。', shareOffline: 'チケットを読み込めません。接続を確認し、矢印を押してもう一度お試しください。', checkingShare: '変更を確認中…', noUpdate: '変更を確認できませんでした', checkShare: '変更を確認', shLive: 'チケットが変更されるとリンクも更新され、列車の到着でリンクは終了します。', shLiveFail: 'ライブリンクを保存できませんでした。もう一度「共有」を押してください。', shareCar: '{c}号車 · {s}',
       unofficial: '非公式アプリ（西武鉄道とは無関係）', secDemo: 'デモ', demoExit: '終了', demoRestart: 'デモをやり直す', demoRestartSub: '練習予約を消してホームに戻ります', tryDemo: 'デモを試す', tryDemoSub: 'サンプルデータと練習予約。あなたの旅程は使われません。', tryDemoSubShare: 'サンプルデータでアプリの動きを見る', ownCopy: '自分用のコピーを作る', ownCopySub: 'あなたのGmail用の設定手順', ownCopySubShare: 'あなたのSmoozチケットを記録', updTitle: 'アップデート', updBody: 'コピーは自動では更新されません。新しいバージョンにするには、コピーとインストールしたアプリを削除し、もう一度この手順を行ってください。旅程はメールから戻ります。', makeCopy: 'コピーを作成', close: '閉じる', setupNote: 'あなたのGmailアドレスでSmoozで購入したチケットに対応しています。あなたのコピーは他の人には開けません。', switchTheme: 'ライト/ダーク切り替え', settings: '設定', secLang: '言語', language: '言語', secClock: '時計', timeFormat: '時刻の表示', timeFormatSub: '17:30 または 午後5:30', secRoute: 'よく使う区間', homeStation: '自宅の駅', destination: '行き先', smartDir: '自動で向きを切り替え', smartDirSub: '{t}まで 自宅→行き先、それ以降は帰り', mostUsed: '一番多い区間: {a} → {b}', reset: 'リセット', secSeats: '座席', partySize: '人数', partySub: '「残りわずか」の列車は2人以上のとき知らせます', less: '減らす', more: '増やす', fewParty: '残りわずか（{n}名は難しいかも）', updating: '更新中…', updateFail: '更新できませんでした · {t}',
       prTagRf: '練習', prPerson: '{n}名', prPeople: '{n}名', prAuto: '座席は自動で選ばれます', prTrain: '列車', prCarSeats: '号車・座席', prTotal: '合計',
       prUrlA: '練習サイト', prUrlB: 'LaView+内', prCloseSite: '練習サイトを閉じる', prLoading: '予約サイトを開いています…', prSite: '練習予約サイト', prSiteSub: '特急券の購入',
@@ -1282,7 +1283,15 @@
   }
 
   /* ---------- share ---------- */
-  var shOpt = { ticket: true, change: true, cancel: false, no: false }, shCopied = false;
+  var shOpt = { ticket: true, change: true, cancel: false, no: false }, shCopied = false, shTok = '', shFail = false;
+  /* live links: a random code per Share drawer; the server keeps which ticket it points at */
+  function newShareToken() {
+    if (!S || !S.liveShare || !window.crypto || !crypto.getRandomValues) return '';
+    var a = new Uint8Array(16), s = '';
+    crypto.getRandomValues(a);
+    for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
   function b64u(str) {
     var bytes = new TextEncoder().encode(str), s = '';
     for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
@@ -1309,7 +1318,7 @@
     var txt = t('laview') + ' ' + trainName(b.train) + ', ' + dayLabel(b.date) + '\n' +
       hm(b.dep) + ' ' + station(b.from) + ' → ' + hm(b.arr) + ' ' + station(b.to) + '\n' +
       Object.keys(m).map(function (c) { return t('shareCar', { c: c, s: m[c].join(', ') }); }).join('; ') + '\n\n' +
-      SHARE_BASE + b64u(JSON.stringify(d));
+      SHARE_BASE + (shTok ? 's=' + shTok : b64u(JSON.stringify(d)));
     if (d.no) txt += '\n' + t('bookingNo') + ' ' + d.no;
     return txt;
   }
@@ -1328,7 +1337,9 @@
     var warn = (shOpt.change && L.change) || (shOpt.cancel && (L.refundAll || L.refundPart));
     $('shareBody').innerHTML = '<div class="sec">' + t('shInclude') + '</div>' + (rows.length ? '<div class="grp">' + rows.join('') + '</div>' : '') +
       '<div class="sec">' + t('shPreview') + '</div><div class="msg" id="shareMsg">' + esc(shareText(b)) + '</div>' +
+      (shTok ? '<p class="shlive" id="shareLive">' + esc(t('shLive')) + '</p>' : '') +
       (warn ? '<p class="shnote" id="shareWarn">' + esc(t('shWarn')) + '</p>' : '') +
+      (shFail ? '<p class="shnote" id="shareFail">' + esc(t('shLiveFail')) + '</p>' : '') +
       '<button class="btn btn-p shgo" id="shareGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>' + t(shCopied ? 'copied' : 'share') + '</span></button>';
   }
   function copyText(txt, done) {
@@ -1346,6 +1357,10 @@
     var b = S && S.home.today[selected];
     if (!b) return;
     var txt = shareText(b);
+    if (shTok) {
+      shFail = false;
+      call('createShare', function () {}, function () { shFail = true; if ($('shareVeil').classList.contains('show')) renderShare(); }, [shTok, b.no, { ticket: shOpt.ticket, change: shOpt.change, cancel: shOpt.cancel, no: shOpt.no }]);
+    }
     function copied() {
       shCopied = true; renderShare();
       setTimeout(function () { shCopied = false; if ($('shareVeil').classList.contains('show')) renderShare(); }, 2000);
@@ -1359,9 +1374,11 @@
     try { return new URL(v).origin === 'https://www.smooz.jp'; } catch (e) { return false; }
   }
   function parseShare(raw) {
+    try { return parseData(JSON.parse(unb64u(raw)), 1); } catch (e) { return null; }
+  }
+  function parseData(d, v) {
     try {
-      var d = JSON.parse(unb64u(raw));
-      var ok = d && d.v === 1 && /^\d{4}-\d\d-\d\d$/.test(d.date) && /^\d\d:\d\d$/.test(d.dep) && /^\d\d:\d\d$/.test(d.arr) &&
+      var ok = d && d.v === v && /^\d{4}-\d\d-\d\d$/.test(d.date) && /^\d\d:\d\d$/.test(d.dep) && /^\d\d:\d\d$/.test(d.arr) &&
         typeof d.train === 'string' && typeof d.from === 'string' && typeof d.to === 'string' && d.seats instanceof Array && d.seats.length && d.seats.length <= 16;
       if (!ok) return null;
       var dt = new Date(d.date + 'T00:00:00Z');
@@ -1383,16 +1400,69 @@
         payment: '', seats: seats, links: links, status: 'BOOKED', refunded: 0, changed: false, timeline: [] };
     } catch (e) { return null; }
   }
+  /* live links (#s=<code>) ask the share door for the ticket as it is now; fixed links carry the ticket in the link */
+  var SHARE_DOOR = 'https://script.google.com/macros/s/' + 'AKfycbwvg4_dMl4Nr2x9amYZd6r01MSPuRB0_BugecQU1pvA6WySrDZ7UiFuevOWGMGSWq5p' + '/exec';
+  var liveTok = shareRaw !== null && /^s=[A-Za-z0-9_-]{22,64}$/.test(shareRaw) ? shareRaw.slice(2) : '';
+  var shareShown = '', shareOpenedAt = Date.now(), shareBusy = false, shareAgain = false, shareEndAt = 0;
+  function shareMsg(key) {
+    ['home', 'history', 'detail'].forEach(function (id) { $(id).classList.add('hidden'); });
+    $('invalid').setAttribute('data-t', key);
+    $('invalid').textContent = t(key);
+    $('invalid').classList.remove('hidden');
+    shareShown = 'msg:' + key;
+  }
+  function shareShow(b) {
+    var key = JSON.stringify(b);
+    shareEndAt = Date.parse(b.date + 'T' + b.arr + ':00+09:00');
+    if (Date.now() >= shareEndAt) { shareMsg('shareEnded'); return; }
+    if (key === shareShown) return;
+    shareShown = key;
+    var tk = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    S = { today: tk, now: Date.now(), home: { today: [b], next: null, pending: [] }, history: null, route: null };
+    $('invalid').classList.add('hidden');
+    $('home').classList.remove('hidden');
+    renderHome();
+  }
+  function shareFetch(check) {
+    if (!liveTok || /^msg:share(Ended|Bad)$/.test(shareShown)) return;
+    if (shareBusy) { if (check) shareAgain = true; return; }
+    shareBusy = true;
+    setStatus(check ? 'checkingShare' : 'loading', true);
+    function done() { shareBusy = false; if (shareAgain) { shareAgain = false; setTimeout(function () { shareFetch(true); }, 0); } }
+    fetch(SHARE_DOOR + '?t=' + liveTok + (check ? '&check=1' : ''), { cache: 'no-store', credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (r) {
+      done();
+      if (r && r.ok && r.ticket && r.ticket.status === 'cancelled') { shareMsg('shareCancelled'); setStatus('upToDate', false, { hm: tokyoHM() }); return; }
+      if (r && r.ok && r.ticket && r.ticket.status === 'changed') { shareMsg('shareChanged'); setStatus('upToDate', false, { hm: tokyoHM() }); return; }
+      if (!r || r.error) { failed(); return; }
+      var b = r && r.ok ? parseData(r.ticket, 2) : null;
+      if (b) { shareShow(b); setStatus(/^msg:shareEnded$/.test(shareShown) ? '' : 'upToDate', false, { hm: tokyoHM() }); return; }
+      if (r && r.gone) { shareMsg('shareEnded'); setStatus('', false); return; }
+      /* a link opened the moment it was sent can arrive before it is saved: try again for a short while */
+      if (r && r.missing && Date.now() - shareOpenedAt < 45000) { setTimeout(function () { shareFetch(false); }, 4000); return; }
+      shareMsg('shareBad'); setStatus('', false);
+    }, function () { done(); failed(); });
+    function failed() {
+      if (!/^\{/.test(shareShown)) shareMsg('shareOffline');
+      setStatus('noUpdate', false);
+    }
+  }
   function startShare() {
     window.addEventListener('hashchange', function () { location.reload(); });
     ['home', 'history', 'detail'].forEach(function (id) { $(id).classList.add('hidden'); });
-    var b = shareRaw === null ? null : parseShare(shareRaw);
     renderStatic();
-    if (!b) { $('invalid').classList.remove('hidden'); return; }
-    var tk = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
-    S = { today: tk, now: Date.now(), home: { today: [b], next: null, pending: [] }, history: null, route: null };
-    $('home').classList.remove('hidden');
-    renderHome();
+    if (liveTok) {
+      shareFetch(false);
+      setTimeout(function () { shareFetch(true); }, 1500);
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') shareFetch(true); });
+      window.addEventListener('focus', function () { shareFetch(true); });
+      setInterval(function () { if (document.visibilityState !== 'hidden') shareFetch(true); }, 300000);
+    } else {
+      var b = shareRaw === null ? null : parseShare(shareRaw);
+      if (!b) { shareMsg('shareBad'); return; }
+      shareShow(b);
+    }
+    /* the link ends when the train arrives */
+    setInterval(function () { if (shareEndAt && Date.now() >= shareEndAt && shareShown.charAt(0) === '{') { shareMsg('shareEnded'); setStatus('', false); } }, 10000);
   }
 
   /* ---------- drawers: open/close + swipe down ---------- */
@@ -1520,11 +1590,11 @@
     else if (el.id === 'cancelBtn') { if (DEMO) openRefund(); else $('cancelSheet').classList.toggle('hidden'); }
     else if (el.id === 'openSetup') openVeil($('setupVeil'));
     else if (el.id === 'demoExit') demoExit();
-    else if (el.id === 'statusRefresh') resync(true);
+    else if (el.id === 'statusRefresh') { if (SHARE) shareFetch(true); else resync(true); }
     else if (el.getAttribute('data-act') === 'demoRestart') demoRestart();
     else if (el.id === 'showTicket') { renderTicket(); openVeil($('ticketVeil')); }
     else if (el.id === 'closeTicket' || el.id === 'closeTicketX') closeVeil($('ticketVeil'));
-    else if (el.id === 'shareBtn') { shOpt = { ticket: true, change: true, cancel: false, no: false }; shCopied = false; renderShare(); openVeil($('shareVeil')); }
+    else if (el.id === 'shareBtn') { shOpt = { ticket: true, change: true, cancel: false, no: false }; shCopied = false; shFail = false; shTok = newShareToken(); renderShare(); openVeil($('shareVeil')); }
     else if (el.id === 'closeShare') closeVeil($('shareVeil'));
     else if (el.id === 'shareGo') doShare();
     else if (el.getAttribute('data-act') === 'shTog') { var k = el.getAttribute('data-v'); shOpt[k] = !shOpt[k]; renderShare(); }
@@ -1572,7 +1642,8 @@
   function setStatus(key, busy, vars) {
     lastStatus = [key, busy, vars];
     $('statusText').textContent = key ? t(key, vars && vars.hm ? { t: hm(vars.hm) } : vars) : '';
-    $('statusRefresh').classList.toggle('hidden', SHARE || !key);
+    $('statusRefresh').classList.toggle('hidden', (SHARE && !liveTok) || !key);
+    $('statusRefresh').setAttribute('aria-label', t(SHARE ? 'checkShare' : 'checkNow'));
     $('status').classList.toggle('busy', !!busy);
   }
 
@@ -1748,7 +1819,7 @@
       var initial = JSON.stringify(all);
       var loadedAt = Date.now();
       function reset() { all = JSON.parse(initial); rebuild(); loadedAt = Date.now(); }
-      function fresh() { state.now = now + (Date.now() - loadedAt); return JSON.stringify(state); }
+      function fresh() { state.now = now + (Date.now() - loadedAt); state.liveShare = !DM && /[?&]live(&|$)/.test(q); return JSON.stringify(state); }
       function live(no) { return all.filter(function (b) { return b.no === no && b.status === 'BOOKED'; })[0]; }
       /* practice booking (demo): a new booking, or a change that replaces oldNo, the way the server's change event does */
       function practiceBook(nb, oldNo, at) {
@@ -1778,6 +1849,7 @@
         reset: reset, practiceBook: practiceBook, practiceRefund: practiceRefund,
         getState: function (ok) { setTimeout(function () { ok(fresh()); }, 80); },
         sync: function (ok) { setTimeout(function () { ok(fresh()); }, 400); },
+        createShare: function (ok, fail, args) { window.TT_SHARES = (window.TT_SHARES || []).concat([args]); setTimeout(function () { if (/[?&]sharefail(&|$)/.test(q)) fail(new Error('x')); else ok(true); }, 50); },
         findTrains: function (ok, fail, args) {
           setTimeout(function () {
             if (/finderr2/.test(q) && localStorage.getItem('tt.find.' + args[0] + '|' + args[1])) { ok(JSON.stringify({ at: now, trains: [], error: 'Smooz busy' })); return; }
