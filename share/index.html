@@ -99,7 +99,9 @@
   .btn{display:flex;align-items:center;justify-content:center;width:100%;padding:13px;border-radius:14px;border:0;font-weight:600;font-size:15px;cursor:pointer;text-align:center}
   .btn-p{background:var(--blue);color:#fff;margin-top:20px}
   .row2{display:flex;gap:8px;margin-top:8px}
-  .row2 #changeBtn{flex:1.6 1 0}
+  .row2 #changeBtn,.row2 #changeNone{flex:1.6 1 0;flex-direction:column;gap:2px}
+  .btn .bsub{font-size:11px;font-weight:500;color:var(--dim)}
+  .row2 #changeNone{cursor:default;color:var(--dim);opacity:1}
   .row2 .btn-d{flex:1 1 0}
   .closed{margin-top:10px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--dim);font-size:13px;text-align:center}
   .btn-s{background:var(--card2);color:var(--text);border:1px solid var(--line2);font-size:14px}
@@ -529,7 +531,7 @@
   /* ---------- text ---------- */
   var T = {
     en: {
-      history: 'History', today: 'Today', showTicket: 'Show ticket', change: 'Change train or seat', cancel: 'Cancel',
+      history: 'History', today: 'Today', showTicket: 'Show ticket', change: 'Change train or seat', changeLeft: '1 change left', changeNone: 'No changes left', changeNoneSub: 'Smooz allows 2 per ticket', cancel: 'Cancel',
       cancelWhich: 'This booking has {n} seats. Cancel which?', someSeats: 'Some seats only', allSeats: 'All {n} seats',
       notPaid: 'NOT PAID YET', expiresIn: 'Link expires in {n} min', notHeld: 'Seat not held until you finish paying on Smooz (by {t}).', finishPay: 'Finish payment', notBuying: 'Not buying', pendTab: 'Not paid', pendBy: 'by {t}',
       noTicket: 'No ticket for today', nothing: 'Nothing booked and nothing waiting to be paid.', buy: 'Buy a Laview ticket', nextBooked: 'Next booked',
@@ -564,7 +566,7 @@
       rfTitle: 'Refund this ticket?', rfBack: 'You get {v} back ({f} fee). In your own copy this happens on Smooz.', rfGo: 'Refund (practice)', rfKeep: 'Keep ticket'
     },
     ja: {
-      history: '履歴', today: '今日', showTicket: 'チケットを表示', change: '乗車変更', cancel: '払い戻し',
+      history: '履歴', today: '今日', showTicket: 'チケットを表示', change: '乗車変更', changeLeft: 'あと1回変更できます', changeNone: 'これ以上変更できません', changeNoneSub: 'Smoozの変更は2回まで', cancel: '払い戻し',
       cancelWhich: '{n}席の予約です。どちらを払い戻しますか？', someSeats: '一部の座席のみ', allSeats: '全{n}席',
       notPaid: '未決済', expiresIn: 'リンクの有効期限まであと{n}分', notHeld: 'Smoozで決済が完了するまで座席は確保されません（{t}まで）。', finishPay: '決済を完了する', notBuying: '購入しない', pendTab: '未決済', pendBy: '{t}まで',
       noTicket: '今日のチケットはありません', nothing: '予約も未決済もありません。', buy: 'ラビューのチケットを購入', nextBooked: '次の予約',
@@ -844,7 +846,10 @@
       var multi = b.seats.length > 1, phase = phaseOf(b), open = phase === 'before';
       phaseShown = selected + ':' + phase;
       var cancelOk = open && (!SHARE || (multi ? (b.links.refundAll || b.links.refundPart) : b.links.refundAll));
-      var changeBtn = (!open || (SHARE && !b.links.change)) ? '' : '<a class="btn btn-s" id="changeBtn"' + ' href="' + esc(b.links.change || 'https://www.smooz.jp/Smooz/top.xhtml') + '" target="_blank" rel="noopener"' + '>' + t('change') + '</a>';
+      var used = changesUsed(b);
+      var changeBtn = (!open || (SHARE && !b.links.change)) ? '' :
+        used >= MAX_CHANGES ? '<div class="btn btn-s" id="changeNone" aria-disabled="true"><span>' + esc(t('changeNone')) + '</span><span class="bsub">' + esc(t('changeNoneSub')) + '</span></div>' :
+        '<a class="btn btn-s" id="changeBtn"' + ' href="' + esc(b.links.change || 'https://www.smooz.jp/Smooz/top.xhtml') + '" target="_blank" rel="noopener"' + '><span>' + t('change') + '</span>' + (used ? '<span class="bsub">' + esc(t('changeLeft')) + '</span>' : '') + '</a>';
       var cancelBtn = !cancelOk ? '' : (multi ? '<button class="btn btn-d" id="cancelBtn">' + t('cancel') + '</button>' : linkBtn('btn-d', b.links.refundAll, t('cancel')));
       if (changeBtn || cancelBtn) html += '<div class="row2">' + changeBtn + cancelBtn + '</div>';
       else if (!open) html += '<div class="closed" id="closedNote">' + esc(t(phase === 'done' ? 'closedDone' : 'closedDep')) + '</div>';
@@ -1319,11 +1324,17 @@
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   }
+  /* Smooz allows 2 changes per ticket (bought without logging in); count the change emails in this ticket's chain */
+  var MAX_CHANGES = 2;
+  function changesUsed(b) {
+    if (typeof b.changes === 'number') return b.changes;
+    return (b.timeline || []).filter(function (x) { return x && x.kind === 'change'; }).length;
+  }
   function shareData(b) {
     var L = b.links || {}, d = { v: 1, date: b.date, train: b.train, from: b.from, dep: b.dep, to: b.to, arr: b.arr,
       adults: b.adults, children: b.children || 0, total: cost(b), seats: b.seats.map(function (x) { return { car: x.car, seat: x.seat }; }), links: {} };
     if (shOpt.ticket && L.ticket) d.links.ticket = L.ticket;
-    if (shOpt.change && L.change) d.links.change = L.change;
+    if (shOpt.change && L.change) { d.links.change = L.change; d.changes = changesUsed(b); }
     if (shOpt.cancel) { if (L.refundAll) d.links.refundAll = L.refundAll; if (L.refundPart) d.links.refundPart = L.refundPart; }
     if (shOpt.no && b.no) d.no = b.no;
     return d;
@@ -1437,7 +1448,7 @@
       if (!seats.length) return null;
       return { no: typeof d.no === 'string' ? d.no.slice(0, 40) : '', date: d.date, train: d.train.slice(0, 40), from: d.from.slice(0, 20), dep: d.dep, to: d.to.slice(0, 20), arr: d.arr,
         adults: Math.max(1, Math.min(9, +d.adults || 1)), children: Math.max(0, Math.min(9, +d.children || 0)), total: Math.max(0, +d.total || 0),
-        payment: '', seats: seats, links: links, status: 'BOOKED', refunded: 0, changed: false, timeline: [] };
+        payment: '', seats: seats, links: links, status: 'BOOKED', refunded: 0, changed: false, changes: Math.max(0, Math.min(9, Math.floor(+d.changes) || 0)), timeline: [] };
     } catch (e) { return null; }
   }
   /* live links (#s=<code>) ask the share door for the ticket as it is now; fixed links carry the ticket in the link */
