@@ -552,7 +552,7 @@
       notPaid: 'NOT PAID YET', expiresIn: 'Link expires in {n} min', notHeld: 'Seat not held until you finish paying on Smooz (by {t}).', finishPay: 'Finish payment', notBuying: 'Not buying', pendTab: 'Not paid', pendBy: 'by {t}',
       noTicket: 'No ticket for today', nothing: 'Nothing booked and nothing waiting to be paid.', buy: 'Buy a Laview ticket', nextBooked: 'Next booked', upcoming: 'Upcoming', tomorrow: 'Tomorrow', inDays: 'In {n} days', backToday: 'Back to today', departsTmr: 'Departs tomorrow at {t}', departsDays: 'Departs in {n} days at {t}',
       spent: 'Spent, past year', trips: '{n} trips', avg: 'avg {v} a seat', buyAnother: '+ Buy another ticket', usualSeat: 'Usual seat', times: '{n} times', usualTrain: 'Usual train', usualDays: 'Usual days', noTrips: 'No trips yet.',
-      tagTickets: '{n} TICKETS', tagChanged: 'CHANGED', tagCancelled: 'CANCELLED',
+      tagTickets: '{n} TICKETS', tagChanged: 'CHANGED', tagCancelled: 'CANCELLED', tagUpcoming: 'UPCOMING',
       seats: 'Seats', passengers: 'Passengers', paid: 'Paid', refunded: 'Refunded', bookingNo: 'Booking no.', journey: 'Journey', min: '{n} min', what: 'WHAT HAPPENED', nothingDay: 'Nothing on this day.',
       evStarted: 'Booking started', evPurchase: 'Paid and seats confirmed', evChange: 'Changed', evRefund: 'Refunded', was: 'was {x}',
       adults: '{n} adult', adultsP: '{n} adults', children: '{n} child', childrenP: '{n} children',
@@ -587,7 +587,7 @@
       notPaid: '未決済', expiresIn: 'リンクの有効期限まであと{n}分', notHeld: 'Smoozで決済が完了するまで座席は確保されません（{t}まで）。', finishPay: '決済を完了する', notBuying: '購入しない', pendTab: '未決済', pendBy: '{t}まで',
       noTicket: '今日のチケットはありません', nothing: '予約も未決済もありません。', buy: 'ラビューのチケットを購入', nextBooked: '次の予約', upcoming: '今後の予約', tomorrow: '明日', inDays: '{n}日後', backToday: '今日に戻る', departsTmr: '明日 {t} 発車', departsDays: '{n}日後 {t} 発車',
       spent: '過去1年の支出', trips: '{n}回', avg: '1席平均 {v}', buyAnother: '+ 別のチケットを購入', usualSeat: 'よく使う座席', times: '{n}回', usualTrain: 'よく乗る列車', usualDays: 'よく乗る曜日', noTrips: 'まだ乗車記録はありません。',
-      tagTickets: '{n}枚', tagChanged: '変更', tagCancelled: '払い戻し済み',
+      tagTickets: '{n}枚', tagChanged: '変更', tagCancelled: '払い戻し済み', tagUpcoming: '乗車前',
       seats: '座席', passengers: '人数', paid: '支払い', refunded: '払戻額', bookingNo: '購入番号', journey: '所要時間', min: '{n}分', what: '経緯', nothingDay: 'この日の記録はありません。',
       evStarted: '手続き開始', evPurchase: '決済・座席確定', evChange: '乗車変更', evRefund: '払い戻し', was: '変更前: {x}',
       adults: '大人{n}名', adultsP: '大人{n}名', children: '小児{n}名', childrenP: '小児{n}名',
@@ -947,6 +947,7 @@
       var shown = live.length ? live : d.tickets, seats = [];
       shown.forEach(function (b) { seats = seats.concat(b.seats.length ? b.seats : (b.cancelledSeats || [])); });
       var tags = '';
+      if (d.date > S.today && live.length) tags += '<span class="tag">' + t('tagUpcoming') + '</span> ';
       if (live.length > 1) tags += '<span class="tag x">' + esc(t('tagTickets', { n: live.length })) + '</span> ';
       if (d.tickets.some(function (b) { return b.changed && b.status === 'BOOKED'; })) tags += '<span class="tag">' + t('tagChanged') + '</span> ';
       if (!live.length) tags += '<span class="tag">' + t('tagCancelled') + '</span>';
@@ -1918,7 +1919,7 @@
       }
       function rebuild() {
         var days = {}, rows = [];
-        all.forEach(function (b) { if (b.status !== 'REPLACED' && b.date <= today) { rows.push(b); (days[b.date] = days[b.date] || []).push(b); } });
+        all.forEach(function (b) { if (b.status !== 'REPLACED') { if (b.date <= today) rows.push(b); (days[b.date] = days[b.date] || []).push(b); } });
         if (DM) state.history.stats = demoStats(rows);
         state.home.today = all.filter(function (b) { return b.status === 'BOOKED' && b.date === today; }).sort(byDep);
         state.home.future = all.filter(function (b) { return b.status === 'BOOKED' && b.date > today; }).sort(function (a, b) { return a.date === b.date ? byDep(a, b) : (a.date < b.date ? -1 : 1); });
