@@ -1,5 +1,5 @@
 /* Keeps the wrapper (not the train data) available so the app opens offline. */
-var CACHE = 'tt-shell-v10';
+var CACHE = 'tt-shell-v11';
 var SHELL = ['./', 'index.html', 'share/index.html', 'demo/index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
