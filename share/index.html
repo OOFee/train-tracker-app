@@ -40,7 +40,7 @@
   .seg button::after,.step button::after{inset:-7px 0}
   .reset::after,.ffoot button::after{inset:-10px -8px}
   .tog::before{content:"";position:absolute;inset:-8px -2px}
-  .btn:focus-visible,.pill:focus-visible,.ico:focus-visible,.xbtn:focus-visible,.opt:focus-visible,.chip:focus-visible,.trip:focus-visible,.ftr:focus-visible,.srow.lnk:focus-visible,.seg button:focus-visible,.tog:focus-visible,.step button:focus-visible,.reset:focus-visible,.more:focus-visible,.prSeat:focus-visible,.prCars button:focus-visible,.demo button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+  .btn:focus-visible,.pill:focus-visible,.ico:focus-visible,.xbtn:focus-visible,.opt:focus-visible,.chip:focus-visible,.trip:focus-visible,.upc:focus-visible,.ftr:focus-visible,.srow.lnk:focus-visible,.seg button:focus-visible,.tog:focus-visible,.step button:focus-visible,.reset:focus-visible,.more:focus-visible,.prSeat:focus-visible,.prCars button:focus-visible,.demo button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
   .srow.lnk:focus-visible{outline-offset:-2px}
   .ico svg{width:17px;height:17px}
 
@@ -201,7 +201,16 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:left}
   .card small{display:block;font-size:10px;letter-spacing:.12em;color:var(--dim2);text-transform:uppercase}
   .card b{display:block;font-size:15px;margin-top:4px}
-  .nextc{margin-top:30px}
+  .uph{font-size:10px;letter-spacing:.12em;color:var(--dim2);text-transform:uppercase;margin:30px 0 0;text-align:left}
+  .upc{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;cursor:pointer;color:inherit;font:inherit}
+  .upc>span{flex:1;min-width:0}
+  .chev{flex:0 0 auto;width:8px;height:8px;margin-right:4px;border-top:2px solid var(--dim2);border-right:2px solid var(--dim2);transform:rotate(45deg)}
+  .chev.back{display:inline-block;margin:0 7px 1px 2px;transform:rotate(-135deg)}
+  .backRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 18px}
+  .backRow .rel{font-size:13px;color:var(--dim)}
+  #upcoming .uph{margin-top:0}
+  #upcoming:not(:empty){padding-bottom:10px}
+  .homeMain.peek{min-height:calc(100vh - 56px - 52px - 48px);min-height:calc(100svh - 56px - env(safe-area-inset-top) - 52px - 48px)}
 
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
@@ -397,10 +406,10 @@
       <h2 data-t="noTicket"></h2>
       <p data-t="nothing"></p>
       <a class="btn btn-p" id="buyLink" href="https://www.smooz.jp/Smooz/top.xhtml" target="_blank" rel="noopener" data-t="buy"></a>
-      <div id="nextArea"></div>
+      <div id="upIn" class="ups"></div>
     </div>
     <div class="hint hidden" id="unofficial" data-t="unofficial"></div>
-  </div></div>
+  </div><div id="upcoming" class="ups"></div></div>
 </section>
 
 <section id="history" class="hidden">
@@ -510,7 +519,7 @@
   var shareRaw = (window.TT_SHARE_TEST ? location.hash.length > 1 : (location.hostname === 'oofee.github.io' && /\/share\/(index\.html)?$/.test(location.pathname))) ? location.hash.slice(1) : null;
   var SHARE = shareRaw !== null || (!!window.TT_SHARE_TEST && location.hash.length > 1);
   var DEMO = !SHARE && (!!window.TT_DEMO || /[?&]demo(&|=|$)/.test(location.search) || (location.hostname === 'oofee.github.io' && /\/demo\/(index\.html)?$/.test(location.pathname)));
-  var S = null, selected = 0, clockOffset = 0, view = 'home', detailDate = null, lastStatus = ['', false];
+  var S = null, selected = 0, viewDate = null, clockOffset = 0, view = 'home', detailDate = null, lastStatus = ['', false];
 
   /* ---------- preferences ---------- */
   function pref(k, v) {
@@ -534,7 +543,7 @@
       history: 'History', today: 'Today', showTicket: 'Show ticket', change: 'Change train or seat', changeLeft: '1 change left', changeNone: 'No changes left', changeNoneSub: 'Smooz allows 2 per ticket', cancel: 'Cancel',
       cancelWhich: 'This booking has {n} seats. Cancel which?', someSeats: 'Some seats only', allSeats: 'All {n} seats',
       notPaid: 'NOT PAID YET', expiresIn: 'Link expires in {n} min', notHeld: 'Seat not held until you finish paying on Smooz (by {t}).', finishPay: 'Finish payment', notBuying: 'Not buying', pendTab: 'Not paid', pendBy: 'by {t}',
-      noTicket: 'No ticket for today', nothing: 'Nothing booked and nothing waiting to be paid.', buy: 'Buy a Laview ticket', nextBooked: 'Next booked',
+      noTicket: 'No ticket for today', nothing: 'Nothing booked and nothing waiting to be paid.', buy: 'Buy a Laview ticket', nextBooked: 'Next booked', upcoming: 'Upcoming', tomorrow: 'Tomorrow', inDays: 'In {n} days', backToday: 'Back to today', departsTmr: 'Departs tomorrow at {t}', departsDays: 'Departs in {n} days at {t}',
       spent: 'Spent, past year', trips: '{n} trips', avg: 'avg {v} a seat', buyAnother: '+ Buy another ticket', usualSeat: 'Usual seat', times: '{n} times', usualTrain: 'Usual train', usualDays: 'Usual days', noTrips: 'No trips yet.',
       tagTickets: '{n} TICKETS', tagChanged: 'CHANGED', tagCancelled: 'CANCELLED',
       seats: 'Seats', passengers: 'Passengers', paid: 'Paid', refunded: 'Refunded', bookingNo: 'Booking no.', journey: 'Journey', min: '{n} min', what: 'WHAT HAPPENED', nothingDay: 'Nothing on this day.',
@@ -569,7 +578,7 @@
       history: '履歴', today: '今日', showTicket: 'チケットを表示', change: '乗車変更', changeLeft: 'あと1回変更できます', changeNone: 'これ以上変更できません', changeNoneSub: 'Smoozの変更は2回まで', cancel: '払い戻し',
       cancelWhich: '{n}席の予約です。どちらを払い戻しますか？', someSeats: '一部の座席のみ', allSeats: '全{n}席',
       notPaid: '未決済', expiresIn: 'リンクの有効期限まであと{n}分', notHeld: 'Smoozで決済が完了するまで座席は確保されません（{t}まで）。', finishPay: '決済を完了する', notBuying: '購入しない', pendTab: '未決済', pendBy: '{t}まで',
-      noTicket: '今日のチケットはありません', nothing: '予約も未決済もありません。', buy: 'ラビューのチケットを購入', nextBooked: '次の予約',
+      noTicket: '今日のチケットはありません', nothing: '予約も未決済もありません。', buy: 'ラビューのチケットを購入', nextBooked: '次の予約', upcoming: '今後の予約', tomorrow: '明日', inDays: '{n}日後', backToday: '今日に戻る', departsTmr: '明日 {t} 発車', departsDays: '{n}日後 {t} 発車',
       spent: '過去1年の支出', trips: '{n}回', avg: '1席平均 {v}', buyAnother: '+ 別のチケットを購入', usualSeat: 'よく使う座席', times: '{n}回', usualTrain: 'よく乗る列車', usualDays: 'よく乗る曜日', noTrips: 'まだ乗車記録はありません。',
       tagTickets: '{n}枚', tagChanged: '変更', tagCancelled: '払い戻し済み',
       seats: '座席', passengers: '人数', paid: '支払い', refunded: '払戻額', bookingNo: '購入番号', journey: '所要時間', min: '{n}分', what: '経緯', nothingDay: 'この日の記録はありません。',
@@ -641,6 +650,14 @@
     return lang === 'ja' ? (x.getUTCMonth() + 1) + '月' + x.getUTCDate() + '日(' + DOW_JA[x.getUTCDay()] + ')'
       : DOW_EN[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()];
   }
+  /* the day shown on the home page: today, or a later day picked from the upcoming list */
+  function futureList() { var h = S ? S.home : null; return !h ? [] : (h.future || (h.next ? [h.next] : [])); }
+  function tix() {
+    if (!S) return [];
+    return viewDate ? futureList().filter(function (b) { return b.date === viewDate; }) : S.home.today;
+  }
+  function dayDiff(d) { return Math.round((parts(d) - parts(S.today)) / 86400000); }
+  function relDay(d) { var n = dayDiff(d); return n === 1 ? t('tomorrow') : t('inDays', { n: n }); }
   function tokyoMs(s) { return Date.parse(s.replace(' ', 'T') + ':00+09:00'); }
   function nowMs() { return Date.now() + clockOffset; }
   function clock24(ms) {
@@ -764,6 +781,7 @@
   function progressOf(b) {
     var now = nowMs(), dep = tokyoMs(b.date + ' ' + b.dep), arr = tokyoMs(b.date + ' ' + b.arr);
     if (arr < dep) arr += 86400000;
+    if (S && S.today && b.date > S.today && now < dep) { var dd = dayDiff(b.date); return { p: 0, html: '<b>' + esc(dd === 1 ? t('departsTmr', { t: hm(b.dep) }) : t('departsDays', { n: dd, t: hm(b.dep) })) + '</b>' }; }
     if (now < dep) return { p: 0, html: '<b>' + esc(t('departs', { d: dur(Math.ceil((dep - now) / 60000)) })) + '</b>' };
     if (now >= arr) return { p: 1, html: '<b>' + esc(t('arrived')) + '</b> ' + esc(t('arrivedAt', { t: hm(b.arr) })) };
     return { p: (now - dep) / (arr - dep), html: '<b>' + esc(t('onWay')) + '</b> · ' + esc(t('toGo', { d: dur(Math.ceil((arr - now) / 60000)), s: station(b.to) })) };
@@ -776,7 +794,7 @@
   }
   var phaseShown = '';
   function updateProgress() {
-    var b = S && S.home.today[selected];
+    var b = S && tix()[selected];
     if (!b || !$('loco')) return;
     var pr = progressOf(b);
     $('fill').style.width = (pr.p * 100) + '%';
@@ -804,7 +822,7 @@
   }
   var pendShown = 0;
   function renderPending() {
-    var list = S.home.today.length ? [] : livePending();
+    var list = (viewDate || S.home.today.length) ? [] : livePending();
     pendShown = livePending().length;
     $('pending').innerHTML = list.map(pendHTML).join('');
   }
@@ -818,15 +836,18 @@
   }
   function renderHome() {
     var h = S.home;
-    $('homeDay').textContent = dayLabel(SHARE && h.today[0] ? h.today[0].date : S.today);
+    if (viewDate && !tix().length) { viewDate = null; selected = defaultSelection(); } /* that day's ticket went (cancelled, or the day arrived) */
+    var cur = tix();
+    $('homeDay').textContent = viewDate ? dayLabel(viewDate) : dayLabel(SHARE && h.today[0] ? h.today[0].date : S.today);
     renderPending();
-    if (h.today.length) {
+    renderUpcoming();
+    if (cur.length) {
       $('emptyArea').classList.add('hidden');
-      var pend = livePending(), n = h.today.length;
+      var pend = viewDate ? [] : livePending(), n = cur.length;
       if (selected >= n + pend.length) selected = 0;
-      var b = h.today[selected], html = '';
+      var b = cur[selected], html = viewDate ? '<div class="backRow"><button class="pill" id="backToday" data-view=""><i class="chev back"></i>' + t('backToday') + '</button><span class="rel">' + esc(relDay(viewDate)) + '</span></div>' : '';
       if (n + pend.length > 1) {
-        html += '<div class="chips">' + h.today.map(function (x, i) {
+        html += '<div class="chips">' + cur.map(function (x, i) {
           return '<button class="chip' + (i === selected ? ' on' : '') + '" data-chip="' + i + '"><b>' + esc(hm(x.dep)) + '</b>' + esc(trainName(x.train)) + '</button>';
         }).join('') + pend.map(function (p, j) {
           return '<button class="chip pc' + (n + j === selected ? ' on' : '') + '" data-chip="' + (n + j) + '"><b>' + t('pendTab') + '</b>' + esc(t('pendBy', { t: hm(p.expires.slice(11)) })) + '</button>';
@@ -868,8 +889,26 @@
       $('ticketArea').classList.add('hidden');
       $('emptyArea').classList.toggle('hidden', livePending().length > 0);
       $('ghost').innerHTML = trainHTML([], false).replace(/^<div class="train">|<\/div>$/g, '');
-      $('nextArea').innerHTML = h.next ? '<div class="card nextc"><small>' + t('nextBooked') + '</small><b>' + esc(dayLabel(h.next.date)) + ' · ' + esc(hm(h.next.dep)) + ' · ' + esc(seatText(h.next.seats)) + '</b></div>' : '';
     }
+  }
+  /* later tickets, each one opens the home page as that day */
+  function renderUpcoming() {
+    var list = SHARE ? [] : futureList().filter(function (b) { return b.date !== viewDate; });
+    /* no ticket on screen: inside the centred empty block. Under a ticket: below it, peeking over the fold so the ticket stays centred */
+    var inEmpty = !tix().length && !livePending().length;
+    $(inEmpty ? 'upcoming' : 'upIn').innerHTML = '';
+    document.querySelector('.homeMain').classList.toggle('peek', !inEmpty && list.length > 0);
+    $(inEmpty ? 'upIn' : 'upcoming').innerHTML = !list.length ? '' : '<div class="uph">' + t(list.length > 1 || viewDate ? 'upcoming' : 'nextBooked') + '</div>' + list.map(function (b) {
+      return '<button class="card upc" data-view="' + esc(b.date) + '" data-no="' + esc(b.no) + '"><span><small>' + esc(relDay(b.date) + ' · ' + dayLabel(b.date)) + '</small><b>' + esc(hm(b.dep)) + ' · ' + esc(trainName(b.train)) + ' · ' + esc(seatText(b.seats)) + '</b></span><i class="chev"></i></button>';
+    }).join('');
+  }
+  function openDay(date, no) {
+    viewDate = date || null; selected = 0;
+    if (viewDate) tix().forEach(function (b, i) { if (b.no === no) selected = i; });
+    else selected = defaultSelection();
+    pullStart = 0; tabBodyH = 0;
+    renderHome();
+    window.scrollTo(0, 0);
   }
   function defaultSelection() {
     var t0 = S.home.today, now = nowMs();
@@ -951,7 +990,7 @@
 
   /* ---------- ticket popup ---------- */
   function renderTicket() {
-    var b = S && S.home.today[selected];
+    var b = S && tix()[selected];
     if (!b) return;
     var m = byCar(b.seats), cars = Object.keys(m);
     var bought = b.timeline.filter(function (e) { return e.kind === 'purchase' || e.kind === 'change'; }).pop();
@@ -1271,11 +1310,11 @@
     if (!P || P.phase !== 'site' || !tr || tr.status === 'full') return; /* a second tap finds the done page, whose button waits out prQuick */
     var a = prAutoSeats(tr, P.n);
     P.car = a.car; P.picks = a.seats.slice().sort(prSeatSort);
-    var nb = { date: S.today, train: tr.train, from: tr.from, dep: tr.dep, to: tr.to, arr: tr.arr, adults: P.n, total: PR_FARE * P.n,
+    var nb = { date: P.old ? P.old.date : S.today, train: tr.train, from: tr.from, dep: tr.dep, to: tr.to, arr: tr.arr, adults: P.n, total: PR_FARE * P.n,
       seats: P.picks.map(function (s) { return { car: P.car, seat: s }; }) };
     var r = window.TT_MOCK.practiceBook(nb, P.old ? P.old.no : '', nowMs());
     apply(r.json, true);
-    S.home.today.forEach(function (b, i) { if (b.no === r.no) selected = i; });
+    tix().forEach(function (b, i) { if (b.no === r.no) selected = i; });
     P.phase = 'done'; prStepAt = Date.now(); prRender();
   }
   function prSee(force) {
@@ -1286,7 +1325,7 @@
     renderHome();
   }
   function openRefund() {
-    var b = S && S.home.today[selected];
+    var b = S && tix()[selected];
     if (!b) return;
     var back = Math.max(0, b.total - b.refunded - 100 * b.seats.length);
     $('refundBody').innerHTML = '<span class="prTag">' + esc(t('prTagRf')) + '</span><div class="grp">' +
@@ -1349,7 +1388,7 @@
     return txt;
   }
   function renderShare() {
-    var b = S && S.home.today[selected];
+    var b = S && tix()[selected];
     if (!b) return;
     var L = b.links || {}, rows = [];
     function row(k, has, title, sub) {
@@ -1404,7 +1443,7 @@
     else fallback();
   }
   function doShare() {
-    var b = S && S.home.today[selected];
+    var b = S && tix()[selected];
     if (!b) return;
     var txt = shareText(b);
     if (DEMO) { demoShare(txt); return; }
@@ -1624,8 +1663,8 @@
     if (buyEl) { e.preventDefault(); openVeil($('buyVeil')); return; }
     if (DEMO && e.target.closest('#goSmooz,#findGo')) { e.preventDefault(); prOpen({ route: e.target.closest('#findGo') ? findRoute : null }); return; }
     if (e.target.closest('#goSmooz')) { closeVeil($('buyVeil')); return; }
-    if (DEMO && S && S.home.today[selected]) {
-      if (e.target.closest('#changeBtn')) { e.preventDefault(); prOpen({ old: S.home.today[selected] }); return; }
+    if (DEMO && S && tix()[selected]) {
+      if (e.target.closest('#changeBtn')) { e.preventDefault(); prOpen({ old: tix()[selected] }); return; }
       if (e.target.closest('#ticketArea a.btn-d,#cancelSheet a')) { e.preventDefault(); openRefund(); return; }
     }
     /* demo: sample links lead nowhere, so say so instead of doing nothing */
@@ -1636,14 +1675,16 @@
       if (e.target.closest('[data-act="dsOk"]')) { closeVeil($('demoVeil')); closeVeil($('shareVeil')); return; }
       if (e.target.closest('[data-act="dsNoteOk"],#closeDemo')) { closeVeil($('demoVeil')); return; }
     }
-    if (!SHARE && e.target.closest('#changeBtn') && S && S.home.today[selected]) { e.preventDefault(); openFinder(S.home.today[selected]); return; }
+    /* the finder only knows today's trains, so a later day's Change goes straight to Smooz */
+    if (!SHARE && !viewDate && e.target.closest('#changeBtn') && S && tix()[selected]) { e.preventDefault(); openFinder(tix()[selected]); return; }
     var fake = e.target.closest('a[href^="#"]');
     if (fake && !api) { e.preventDefault(); setStatus('demoLink', false); return; }
-    var el = e.target.closest('[data-dismiss],[data-chip],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#demoExit,#statusRefresh,#closeSetup,#closeBuy,#showTicket,#closeTicket,#closeTicketX,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
+    var el = e.target.closest('[data-dismiss],[data-chip],[data-view],[data-go],[data-day],[data-act],#closeSettings,#toHistory,#cancelBtn,#openSetup,#demoExit,#statusRefresh,#closeSetup,#closeBuy,#showTicket,#closeTicket,#closeTicketX,#shareBtn,#closeShare,#shareGo,#findTrainBtn,#closeFind,#swapRoute,#findRefresh,#closeRefund');
     if (!el) return;
     if (el.hasAttribute('data-dismiss')) { dismiss(el.getAttribute('data-dismiss')); renderHome(); return; }
+    if (el.hasAttribute('data-view')) { openDay(el.getAttribute('data-view'), el.getAttribute('data-no')); return; }
     if (el.hasAttribute('data-chip')) { selected = +el.getAttribute('data-chip'); renderHome(); }
-    else if (el.hasAttribute('data-go')) go(el.getAttribute('data-go'));
+    else if (el.hasAttribute('data-go')) { if (el.id === 'toToday' && viewDate) openDay(''); go(el.getAttribute('data-go')); }
     else if (el.hasAttribute('data-day')) { detailPullAt = Date.now(); go('detail', el.getAttribute('data-day')); }
     else if (el.id === 'toHistory') go('history');
     else if (el.id === 'cancelBtn') { if (DEMO) openRefund(); else $('cancelSheet').classList.toggle('hidden'); }
@@ -1778,8 +1819,8 @@
   }
   setInterval(function () {
     if (!S) return;
-    var cur = S.home.today[selected];
-    if (livePending().length !== pendShown || selected >= S.home.today.length || (cur && selected + ':' + phaseOf(cur) !== phaseShown)) { renderHome(); return; }
+    var cur = tix()[selected];
+    if (livePending().length !== pendShown || selected >= tix().length || (cur && selected + ':' + phaseOf(cur) !== phaseShown)) { renderHome(); return; }
     renderPending();
     updateProgress();
   }, 10000);
@@ -1837,10 +1878,11 @@
       var empty = DM || /empty/.test(q);
       var todays = empty ? [] : [t1, t2];
       var all = todays.concat(past);
+      if (!DM) all.push(bk(ds(1), '17:30', '18:05', 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }]), bk(ds(1), '21:00', '21:39', 'むさし' + '57号', [{ car: 5, seat: '3C' }, { car: 5, seat: '3D' }]), bk(ds(5), '18:00', '18:31', 'むさし' + '31号', [{ car: 4, seat: '9D' }]));
       var pend = /pending/.test(q) ? [{ k: 'x', pay: '#pay', expires: new Date(now + 9 * 3600000 + 7 * 60000).toISOString().slice(0, 16).replace('T', ' '), at: now }] : [];
       var state = {
         today: today, now: now, remaining: 0, syncError: '',
-        home: { today: todays, next: DM ? null : empty ? bk(ds(2), '17:30', '18:05', 'ちちぶ' + '29号', [{ car: 2, seat: '6A' }]) : null, pending: pend },
+        home: { today: todays, next: null, future: [], pending: pend },
         route: { from: '池袋', to: '入間市', pm: true },
         history: {
           stats: DM ? null : { spent: 58200, trips: 97, avg: 600, seat: { label: 'Car 2 · 6A', count: 41 },
@@ -1872,6 +1914,8 @@
         all.forEach(function (b) { if (b.status !== 'REPLACED' && b.date <= today) { rows.push(b); (days[b.date] = days[b.date] || []).push(b); } });
         if (DM) state.history.stats = demoStats(rows);
         state.home.today = all.filter(function (b) { return b.status === 'BOOKED' && b.date === today; }).sort(byDep);
+        state.home.future = all.filter(function (b) { return b.status === 'BOOKED' && b.date > today; }).sort(function (a, b) { return a.date === b.date ? byDep(a, b) : (a.date < b.date ? -1 : 1); });
+        state.home.next = state.home.future[0] || null;
         state.history.days = Object.keys(days).sort().reverse().map(function (d) { return { date: d, tickets: days[d].sort(byDep) }; });
       }
       rebuild();
